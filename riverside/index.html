@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0a12">
+<script>document.documentElement.classList.add('js')</script>
+<title>Riverside Note — proposta di immagine</title>
+<link rel="preload" href="font/bodoni-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="font/bodoni-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="font/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%235b1730'/%3E%3Cg transform='translate(11.8 46.6) scale(.0858)' fill='%23f3ede2'%3E%3Cellipse cx='176.0' cy='-62.0' rx='102.8' ry='69.3' transform='rotate(-22 176.0 -62.0)'/%3E%3Crect x='238.3' y='-461.9' width='36' height='393.2'/%3E%3Cpath d='M238.3 -461.9L274.3 -461.9C287.7 -361.4 415.0 -339.0 381.5 -182.6C370.4 -272.0 314.5 -305.5 274.3 -316.7L238.3 -316.7Z'/%3E%3Cg fill='none' stroke='%23f3ede2' stroke-width='17' stroke-linecap='round'%3E%3Cpath d='M57.6 51.9C102.3 27.4 147.0 27.4 191.6 51.9S281.0 76.5 325.7 51.9S392.7 27.4 415.0 40.8'/%3E%3Cpath d='M102.3 96.6C138.0 76.5 173.8 76.5 209.5 96.6S281.0 116.7 316.7 96.6S361.4 83.2 381.5 89.9'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:400 900;font-display:swap;src:url(font/bodoni-normal-latin.woff2) format('woff2')}
+@font-face{font-family:'Bodoni Moda';font-style:italic;font-weight:400 900;font-display:swap;src:url(font/bodoni-italic-latin.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:100 900;font-display:swap;src:url(font/jost-latin.woff2) format('woff2')}
+
+:root{
+  /* i tre colori */
+  --notte:#0b0a12;
+  --burgundy:#5b1730;
+  --crema:#f3ede2;
+  /* toni derivati per il testo */
+  --su-notte:#efe7d8;
+  --su-notte-2:#a39c90;
+  --su-crema:#16131c;
+  --su-crema-2:#6d665c;
+  --filetto:#26232e;
+  --serif:'Bodoni Moda',Didot,'Times New Roman',serif;
+  --sans:'Jost',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--notte);color:var(--su-notte);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+.didascalia{font-size:13px;letter-spacing:.1em;color:var(--su-notte-2)}
+.stampati .didascalia{text-align:center;text-wrap:balance}
+
+/* ===== Il logo: "Rive♪side Note" ===== */
+.logo{display:flex;flex-direction:column;align-items:center}
+.nome{font-family:var(--serif);font-weight:400;font-variation-settings:'opsz' 28;font-size:var(--n,64px);line-height:1;white-space:nowrap;letter-spacing:-.005em}
+.nome em{font-style:italic}
+.sr{font-size:0}
+.nome .nr{height:1em;width:auto;vertical-align:-.24em;fill:currentColor}
+.onde{display:block;width:calc(var(--n,64px)*.8);height:auto;fill:currentColor;margin-top:calc(var(--n,64px)*.36)}
+.luogo{font-family:var(--sans);font-size:max(11px,calc(var(--n,64px)*.17));letter-spacing:.55em;padding-left:.55em;margin-top:calc(var(--n,64px)*.34);color:var(--su-notte-2)}
+
+/* ===== Cielo stellato ===== */
+.cielo{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* ===== Apertura ===== */
+.apertura{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;padding:80px 20px}
+.apertura .logo{position:relative;--n:clamp(44px,10.5vw,132px)}
+.bozza{position:absolute;top:24px;left:24px;right:24px;display:flex;justify-content:space-between;font-size:12px;letter-spacing:.14em;color:var(--su-notte-2);z-index:1}
+.voce{position:absolute;top:24px;left:24px;margin:0;font-size:12px;letter-spacing:.14em;color:var(--su-notte-2);z-index:1}
+.minilogo,.colori,.caratteri,.stampati{position:relative}
+.velluto .voce{color:var(--crema);opacity:.62}
+.carta .voce{color:var(--su-crema-2)}
+.js .entra{opacity:0;transition:opacity 1.1s ease}
+.js .pronto .entra{opacity:1}
+.js .pronto .e2{transition-delay:.35s}
+
+/* ===== Restauro ===== */
+
+/* ===== Velluto ===== */
+.velluto{position:relative;min-height:100svh;background:var(--burgundy);color:var(--crema);padding:80px 20px;display:grid;place-items:center}
+.velluto .logo{--n:clamp(44px,10.5vw,132px)}
+.velluto .luogo{color:var(--crema);opacity:.62}
+
+/* ===== Carta ===== */
+.carta{position:relative;min-height:100svh;background:var(--crema);color:var(--su-crema);padding:80px 20px;display:grid;place-items:center}
+.carta .logo{--n:clamp(44px,10.5vw,132px)}
+.carta .luogo{color:var(--su-crema-2)}
+
+/* ===== Mini logo ===== */
+.minilogo{padding:clamp(90px,12vw,160px) 20px;display:grid;justify-items:center;gap:32px}
+.quadro{width:min(240px,26vw);aspect-ratio:1;display:grid;place-items:center}
+.quadro svg{width:30%;height:auto;fill:currentColor}
+.q-notte{background:var(--notte) var(--cielo,none) 0 0/300px 400px repeat;color:var(--su-notte);box-shadow:0 0 0 1px rgba(239,231,216,.13)}
+.q-velluto{background:var(--burgundy);color:var(--crema)}
+.q-crema{background:var(--crema);color:var(--su-crema)}
+
+/* ===== Colori ===== */
+.colori{display:grid;grid-template-columns:repeat(3,1fr);min-height:min(80vh,640px)}
+.colore{position:relative;overflow:hidden;padding:28px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;min-height:300px}
+.colore b{font-family:var(--serif);font-variation-settings:'opsz' 28;font-weight:400;font-size:clamp(26px,3vw,38px);line-height:1.1;position:relative}
+.colore span{font-size:13px;letter-spacing:.12em;position:relative;opacity:.7}
+.colore.c1{background:var(--notte);color:var(--su-notte)}
+.colore.c2{background:var(--burgundy);color:var(--crema)}
+.colore.c3{background:var(--crema);color:var(--su-crema)}
+
+/* ===== Caratteri ===== */
+.caratteri{border-top:1px solid var(--filetto);padding:clamp(80px,12vw,150px) 0}
+.caratteri .wrap{width:min(1120px,100% - 48px);margin-inline:auto;display:grid;gap:clamp(56px,8vw,96px)}
+.car{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:baseline}
+.car .chi{font-size:13px;letter-spacing:.1em;color:var(--su-notte-2)}
+.car .es1{font-family:var(--serif);font-variation-settings:'opsz' 28;font-size:clamp(44px,7vw,96px);line-height:1.04}
+.car .es1 em{font-style:italic}
+.car .es2{font-family:var(--sans);font-size:clamp(20px,2.4vw,28px);letter-spacing:.04em;line-height:1.5}
+.car .es2 small{display:block;font-size:.6em;letter-spacing:.3em;color:var(--su-notte-2);margin-top:8px}
+
+/* ===== Stampati: carta vera, misure in cqw ===== */
+.stampati{border-top:1px solid var(--filetto);padding:clamp(90px,12vw,160px) 20px;display:grid;gap:clamp(90px,12vw,160px)}
+.gruppo{display:grid;justify-items:center;gap:28px}
+.fila{display:flex;justify-content:center;align-items:flex-start;gap:clamp(24px,4vw,56px);flex-wrap:wrap}
+.foglio{container-type:inline-size;position:relative;box-shadow:0 40px 80px -36px rgba(0,0,0,.8)}
+.foglio > div{position:absolute;inset:0;display:flex;flex-direction:column}
+.foglio.f-notte{background:var(--notte) var(--cielo,none) 0 0/300px 400px repeat;color:var(--su-notte);box-shadow:0 0 0 1px rgba(239,231,216,.13),0 40px 80px -36px rgba(0,0,0,.8)}
+.foglio.f-velluto{background:var(--burgundy);color:var(--crema)}
+.foglio.f-crema{background:var(--crema);color:var(--su-crema)}
+.foglio .nome{font-size:var(--n);--onda:14}
+.foglio .luogo{font-size:calc(var(--n) * .17);color:inherit;opacity:.62}
+.foglio .jost{font-family:var(--sans);letter-spacing:.2em}
+.biglietto{width:min(380px,84vw);aspect-ratio:85/55}
+
+/* biglietto */
+.bv-fronte > div{justify-content:center;align-items:center}
+.bv-fronte .logo{--n:10cqw}
+.bv-fronte .luogo{font-size:2.3cqw}
+.bv-retro > div{padding:9cqw 9cqw 8cqw;justify-content:space-between}
+.bv-retro .nome{--n:5.6cqw}
+.bv-retro .righe{font-family:var(--sans);font-size:3.5cqw;line-height:1.75;letter-spacing:.04em}
+.bv-retro .righe span{opacity:.62}
+.bv-retro .testa{display:grid;justify-items:start;gap:2.6cqw}
+.bv-retro .cosa{font-size:2.3cqw;opacity:.62}
+.bv-retro .onde{width:8cqw;margin:0}
+
+footer{border-top:1px solid var(--filetto);padding:28px 24px 40px;font-size:13px;color:var(--su-notte-2);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:760px){
+  .nome{--onda:13}
+  .quadro{width:min(240px,70vw)}
+  .fila{flex-direction:column;align-items:center}
+  body{font-size:16px}
+    .colori{grid-template-columns:1fr;min-height:0}
+  .colore{min-height:220px}
+  .car{grid-template-columns:1fr;gap:10px}
+  .bozza .data{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .entra{opacity:1;transition:none}
+}
+
+/* ===================== SECONDA PARTE: I SOCIAL ===================== */
+.capitolo{position:relative;min-height:78svh;display:grid;place-items:center;overflow:hidden;padding:90px 20px;border-top:1px solid var(--filetto);text-align:center}
+.capitolo h2{position:relative;margin:0;max-width:17ch;font-family:var(--serif);font-variation-settings:'opsz' 28;font-weight:400;font-size:clamp(36px,5.8vw,76px);line-height:1.08;text-wrap:balance}
+.capitolo h2 em{font-style:italic}
+.sezione{position:relative;border-top:1px solid var(--filetto);padding:clamp(96px,11vw,150px) clamp(16px,4vw,48px)}
+.sezione h3{margin:0 auto 22px;max-width:900px;text-align:center;font-family:var(--serif);font-variation-settings:'opsz' 28;font-weight:400;font-size:clamp(32px,4.4vw,56px);line-height:1.08;text-wrap:balance}
+.sezione h3 em{font-style:italic;white-space:nowrap}
+.spiega{max-width:600px;margin:0 auto clamp(52px,6vw,80px);text-align:center;color:var(--su-notte-2);font-size:16px;text-wrap:pretty}
+.legenda{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 36px;margin:clamp(40px,5vw,60px) auto 0;font-size:12px;letter-spacing:.14em;color:var(--su-notte-2)}
+.legenda b{font-weight:400;color:var(--su-notte)}
+
+/* ---------- i fogli: post 3:4 (la griglia nuova di Instagram), storie 9:16. Misure in cqw ---------- */
+.p{container-type:inline-size;position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--notte)}
+.p.st{aspect-ratio:9/16}
+.p > .in{position:absolute;inset:0}
+.p.f-notte{background:var(--notte) var(--cielo,none) 0 0/300px 400px repeat;color:var(--su-notte)}
+.p.f-velluto{background:var(--burgundy);color:var(--crema)}
+.p.f-crema{background:var(--crema);color:var(--su-crema)}
+.p em{font-style:italic}
+.p .nome{font-size:var(--n);--onda:14}
+.p .testa{position:absolute;top:6.5cqw;left:6.5cqw;right:6.5cqw;display:flex;justify-content:space-between;align-items:flex-start;z-index:5}
+.p.st .testa{top:21cqw}
+.p .testa .nome{--n:5.2cqw;margin-top:1.3cqw}
+.p .dt{text-align:right;line-height:1;font-family:var(--sans)}
+.p .dt small{display:block;font-size:2.1cqw;letter-spacing:.24em;opacity:.75}
+.p .dt b{display:block;font-family:var(--serif);font-variation-settings:'opsz' 28;font-weight:400;font-size:11.5cqw;line-height:.95;margin:1.1cqw 0 1cqw}
+.p .piede{position:absolute;left:6.5cqw;right:6.5cqw;bottom:5.6cqw;display:flex;justify-content:space-between;font-family:var(--sans);font-size:2cqw;letter-spacing:.2em;opacity:.6;z-index:5}
+.onde-d{display:block;width:12cqw;height:auto;fill:none;stroke:currentColor;stroke-width:9;stroke-linecap:round}
+
+/* La serata: sempre lo stesso foglio. Cambiano l'artista, la parola del genere e il colore */
+.loc .parola{position:absolute;left:0;right:0;top:var(--pt,29cqw);z-index:1;text-align:center;font-family:var(--serif);font-variation-settings:'opsz' 28;font-weight:400;font-style:italic;font-size:var(--fs,40cqw);line-height:.82;letter-spacing:-.02em;white-space:nowrap}
+.loc .parola.dritta{font-style:normal}
+.loc.st .parola{--pt:47cqw}
+.loc .art{position:absolute;left:50%;bottom:0;height:var(--h,100cqw);width:auto;max-width:none;transform:translateX(calc(-50% + var(--x,0cqw)));z-index:2;filter:grayscale(1) contrast(1.08)}
+.loc.st .art{height:calc(var(--h,100cqw) * 1.36)}
+.loc .art.a-dx{left:auto;right:0;transform:scaleX(-1)}
+.loc.f-notte .art{filter:grayscale(1) contrast(1.08) drop-shadow(0 0 3cqw rgba(0,0,0,.55))}
+.loc.f-velluto .art{mix-blend-mode:luminosity}
+.loc .sfuma{position:absolute;left:0;right:0;bottom:0;height:60cqw;z-index:3}
+.loc.st .sfuma{height:92cqw}
+.loc.f-notte .sfuma{background:linear-gradient(rgba(11,10,18,0),rgba(11,10,18,.86) 52%,#0b0a12)}
+.loc.f-velluto .sfuma{background:linear-gradient(rgba(91,23,48,0),rgba(91,23,48,.9) 52%,#5b1730)}
+.loc .corpo{position:absolute;left:6.5cqw;right:6.5cqw;bottom:12.5cqw;z-index:4}
+.loc.st .corpo{bottom:42cqw}
+.loc .chi{font-family:var(--serif);font-variation-settings:'opsz' 28;font-size:9.4cqw;line-height:1.04;text-wrap:balance}
+.loc.solo .chi{font-size:10.4cqw}
+.loc .ora,.loc .poi{font-family:var(--sans);font-size:2.3cqw;letter-spacing:.24em;margin-top:3.2cqw;opacity:.85}
+.loc .poi{margin-top:1.3cqw;opacity:.6}
+.loc.st .ora,.loc.st .poi{font-size:2.8cqw}
+.loc .onde-d{margin-bottom:5cqw}
+
+/* Foto ad arco (cantina, griglia) e foto piena (brace, bar, la sera dopo) */
+.arco{display:block;object-fit:cover;max-width:none;width:var(--aw,52cqw);aspect-ratio:var(--ar,4/5);border-radius:calc(var(--aw,52cqw)/2) calc(var(--aw,52cqw)/2) 0 0}
+.pa .corpo{position:absolute;inset:20cqw 8cqw 10cqw;display:flex;flex-direction:column;align-items:center;text-align:center}
+.pa .kick{font-family:var(--sans);font-size:2.3cqw;letter-spacing:.36em;padding-left:.36em;opacity:.75;margin-top:6cqw}
+.pa .tit{font-family:var(--serif);font-variation-settings:'opsz' 28;font-size:8cqw;line-height:1.06;margin-top:2.6cqw;text-wrap:balance}
+.pa .sub{font-family:var(--sans);font-size:3cqw;line-height:1.5;margin-top:2.8cqw;opacity:.75;text-wrap:balance}
+.pf{color:var(--su-notte)}
+.pf .ph{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.pf .velo{position:absolute;inset:0 0 auto;height:30%;background:linear-gradient(rgba(11,10,18,.6),rgba(11,10,18,0))}
+.pf .sfuma{position:absolute;inset:auto 0 0;height:64%;background:linear-gradient(rgba(11,10,18,0),rgba(11,10,18,.82) 55%,rgba(11,10,18,.95))}
+.pf.st .velo{height:24%}
+.pf .corpo{position:absolute;left:6.5cqw;right:6.5cqw;bottom:11cqw;z-index:4}
+.pf.st .corpo{bottom:36cqw}
+.pf .kick{font-family:var(--sans);font-size:2.3cqw;letter-spacing:.36em;opacity:.8}
+.pf .tit{font-family:var(--serif);font-variation-settings:'opsz' 28;font-size:9.4cqw;line-height:1.04;margin-top:2.6cqw;text-wrap:balance}
+.pf .sub{font-family:var(--sans);font-size:3cqw;margin-top:2.8cqw;opacity:.8}
+.pf.alto .velo{display:none}
+.pf.alto .sfuma{inset:0 0 auto;height:62%;background:linear-gradient(rgba(11,10,18,.94),rgba(11,10,18,.78) 45%,rgba(11,10,18,0))}
+.pf.alto .corpo{top:24cqw;bottom:auto}
+.pf.st.alto .corpo{top:42cqw}
+.pa.st .corpo{inset:38cqw 8cqw 30cqw}
+.pa.st .kick{font-size:2.8cqw}
+.pa.st .sub{font-size:3.4cqw}
+.pf.st .kick{font-size:2.8cqw}
+.pf.st .sub{font-size:3.4cqw}
+
+/* Il programma della settimana */
+.sett .corpo{position:absolute;inset:21cqw 6.5cqw 11.5cqw;display:flex;flex-direction:column}
+.sett.st .corpo{inset:44cqw 7cqw 34cqw}
+.sett .tit{font-family:var(--serif);font-variation-settings:'opsz' 28;font-size:9cqw;line-height:1}
+.sett .quando{font-family:var(--sans);font-size:2.2cqw;letter-spacing:.24em;opacity:.7;margin:2.2cqw 0 4.4cqw}
+.sett ol{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.sett li{display:grid;grid-template-columns:13cqw 1fr;align-items:center;gap:2.6cqw;padding:1.3cqw 0;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent)}
+.sett li:last-child{border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent)}
+.sett .g{display:flex;align-items:baseline;gap:1.4cqw;font-family:var(--sans);font-size:2cqw;letter-spacing:.18em}
+.sett .g b{font-family:var(--serif);font-variation-settings:'opsz' 28;font-weight:400;font-size:4.6cqw;letter-spacing:0;line-height:1}
+.sett .x{font-family:var(--serif);font-variation-settings:'opsz' 28;font-size:4cqw;line-height:1.1}
+.sett .x small{display:block;font-family:var(--sans);font-size:1.85cqw;letter-spacing:.2em;opacity:.7;margin-top:.6cqw;text-transform:uppercase}
+.sett li.chiuso .x{opacity:.45;font-style:italic}
+
+/* ---------- Le serate della settimana ---------- */
+.settimana{display:grid;grid-template-columns:repeat(3,minmax(0,330px));justify-content:center;gap:clamp(20px,3vw,40px) clamp(16px,2.4vw,32px)}
+
+/* ---------- I telefoni ---------- */
+.tel{--w:min(390px,88vw);flex:none;width:var(--w);aspect-ratio:390/844;border-radius:calc(var(--w) * .14);background:#000;padding:calc(var(--w) * .032);box-shadow:0 0 0 2px #2c2a33,0 60px 120px -40px rgba(0,0,0,.9)}
+.schermo{container-type:inline-size;position:relative;height:100%;border-radius:calc(var(--w) * .11);overflow:hidden;background:#000;color:#f5f5f5;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif;line-height:1.35}
+.stato{display:flex;justify-content:space-between;align-items:center;padding:3.4cqw 7.5cqw 1.6cqw;font-weight:600;font-size:3.9cqw}
+.stato svg{width:6.6cqw;height:auto;fill:none;stroke:currentColor}
+
+/* il profilo */
+.profilo-zona{display:flex;justify-content:center}
+.profilo-zona .schermo{overflow-y:auto;scrollbar-width:none}
+.profilo-zona .schermo::-webkit-scrollbar{display:none}
+.ig-barra{display:flex;align-items:center;gap:3cqw;padding:1.4cqw 4.4cqw 2.6cqw;font-weight:700;font-size:4.6cqw}
+.ig-barra svg{width:5.4cqw;height:auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ig-barra .dx{margin-left:auto}
+.ig-testa{display:flex;align-items:center;gap:5cqw;padding:1cqw 4.4cqw 3cqw}
+.ig-avatar{flex:none;width:23cqw;height:23cqw;border-radius:50%;background:var(--burgundy);display:grid;place-items:center;box-shadow:0 0 0 .7cqw #000,0 0 0 1.1cqw #3a3a3a}
+.ig-avatar svg{width:9.4cqw;height:auto;fill:var(--crema);color:var(--crema)}
+.ig-num{flex:1;display:flex;justify-content:space-around;text-align:center;font-size:3.4cqw}
+.ig-num b{display:block;font-size:4.4cqw}
+.ig-bio{padding:0 4.4cqw;font-size:3.6cqw}
+.ig-bio b{display:block;font-weight:600}
+.ig-bio .cat{color:#a8a8a8}
+.ig-bio .link{color:#e0f1ff}
+.ig-bottoni{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6cqw;padding:3.4cqw 4.4cqw 3cqw}
+.ig-bottoni span{background:#262626;border-radius:2.2cqw;text-align:center;padding:2cqw 0;font-weight:600;font-size:3.6cqw}
+.ig-ev{display:flex;gap:4cqw;padding:1.4cqw 4.4cqw 4.4cqw;overflow:hidden}
+.ig-ev > div{flex:none;width:17.6cqw;text-align:center;font-size:3.1cqw}
+.ig-ev i{display:grid;place-items:center;width:17.6cqw;height:17.6cqw;border-radius:50%;background:var(--burgundy);color:var(--crema);box-shadow:0 0 0 .6cqw #000,0 0 0 .9cqw #3a3a3a;margin-bottom:1.6cqw}
+.ic{width:9.6cqw;height:9.6cqw;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ig-tab{display:flex;justify-content:space-around;border-bottom:1px solid #262626}
+.ig-tab span{padding:2.4cqw 6cqw;border-bottom:1px solid transparent;margin-bottom:-1px;opacity:.45}
+.ig-tab span:first-child{opacity:1;border-color:#f5f5f5}
+.ig-tab svg{display:block;width:6.4cqw;height:6.4cqw;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.griglia{display:grid;grid-template-columns:repeat(3,1fr);gap:.55cqw;padding-top:.55cqw}
+
+/* la storia */
+.storie-tel{display:flex;justify-content:center;flex-wrap:wrap;gap:clamp(24px,3vw,44px)}
+.storie-tel .tel{--w:min(252px,21vw)}
+.storie-tel .schermo{display:flex;flex-direction:column;justify-content:space-between}
+.storia{position:relative;border-radius:2.4cqw;overflow:hidden}
+.ui-top{position:absolute;left:0;right:0;top:0;z-index:9;padding:2.4cqw 2.8cqw 6cqw;color:#fff;background:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,0));pointer-events:none}
+.barre{display:flex;gap:1cqw}
+.barre i{flex:1;height:.65cqw;border-radius:1cqw;background:rgba(255,255,255,.38)}
+.barre i.pieno{background:#fff}
+.barre i.meta{background:linear-gradient(90deg,#fff 42%,rgba(255,255,255,.38) 42%)}
+.chi-ig{display:flex;align-items:center;gap:2.2cqw;margin-top:2.8cqw;font-size:3.6cqw}
+.chi-ig .av{flex:none;width:8.6cqw;height:8.6cqw;border-radius:50%;background:var(--burgundy);display:grid;place-items:center}
+.chi-ig .av svg{width:3.6cqw;height:auto;fill:var(--crema);color:var(--crema)}
+.chi-ig b{font-weight:600}
+.chi-ig .t{opacity:.72}
+.chi-ig .x{margin-left:auto;width:5.2cqw;height:5.2cqw;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
+.ui-giu{display:flex;align-items:center;gap:3.6cqw;padding:0 3.6cqw 9cqw}
+.ui-giu .campo{flex:1;border:1px solid rgba(255,255,255,.42);border-radius:10cqw;padding:2.5cqw 4.4cqw;font-size:3.6cqw;color:rgba(255,255,255,.88)}
+.ui-giu svg{flex:none;width:6.8cqw;height:6.8cqw;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.adesivo{position:absolute;left:50%;bottom:21cqw;z-index:8;transform:translateX(-50%) rotate(-2.5deg);display:flex;align-items:center;gap:1.8cqw;white-space:nowrap;background:#fff;color:#2c73e6;border-radius:2.2cqw;padding:2.4cqw 3.8cqw;font:600 3.7cqw/1 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;letter-spacing:.02em;box-shadow:0 1.2cqw 4cqw rgba(0,0,0,.28)}
+.adesivo svg{width:4.2cqw;height:4.2cqw;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+
+/* ---------- Il feed ---------- */
+.feed{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;max-width:936px;margin:0 auto}
+
+@media (max-width:1100px){
+  .storie-tel .tel{--w:min(270px,40vw)}
+}
+@media (max-width:760px){
+  .settimana.scorri,.storie-tel.scorri{display:flex;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -16px;padding:4px 11vw 30px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .scorri::-webkit-scrollbar{display:none}
+  .settimana.scorri > *{flex:0 0 78vw;scroll-snap-align:center}
+  .storie-tel.scorri .tel{--w:66vw;scroll-snap-align:center}
+  .feed{gap:2px;margin:0 -16px}
+  .legenda{flex-direction:column;align-items:center;gap:8px}
+  .capitolo{min-height:64svh}
+}
+.ig-avatar svg,.chi-ig .av svg{--onda:16}
+/* ===================== TERZA PARTE: GLI STAMPATI (misure in cqw: carta vera) ===================== */
+.sezione{--pw:min(372px,86vw)}
+.carte{display:flex;justify-content:center;align-items:flex-start;flex-wrap:wrap;gap:44px}
+.sezione > .didascalia{margin:clamp(30px,3.4vw,44px) 0 0;text-align:center;text-wrap:balance}
+.stampa{container-type:inline-size;position:relative;overflow:hidden;flex:none;box-shadow:0 40px 80px -36px rgba(0,0,0,.85)}
+.stampa.f-notte{background:var(--notte) var(--cielo,none) 0 0/300px 400px repeat;color:var(--su-notte);box-shadow:0 0 0 1px #26232e,0 40px 80px -36px rgba(0,0,0,.85)}
+.stampa.f-velluto{background:var(--burgundy);color:var(--crema)}
+.stampa.f-crema{background:var(--crema);color:var(--su-crema)}
+.stampa em{font-style:italic}
+.stampa .nome{font-size:var(--n);--onda:14}
+.stampa > .in{position:absolute;inset:0;display:flex;flex-direction:column}
+.a5{width:var(--pw);aspect-ratio:148/210}
+.dl.f-notte{background:var(--notte)}
+.dl.f-notte::before{content:"";position:absolute;inset:0;background:var(--cielo,none) 0 0/300px 400px repeat;opacity:.35}
+.dl{width:min(300px,86vw);aspect-ratio:99/210}
+
+/* il libretto aperto: due pagine con la piega al centro */
+.libretto{display:flex;flex:none;box-shadow:0 40px 80px -36px rgba(0,0,0,.85)}
+.libretto .stampa{box-shadow:none}
+.libretto .stampa:first-child::after,.libretto .stampa:last-child::after{content:"";position:absolute;top:0;bottom:0;width:7cqw;pointer-events:none}
+.libretto .stampa:first-child::after{right:0;background:linear-gradient(90deg,rgba(11,10,18,0),rgba(11,10,18,.13))}
+.libretto .stampa:last-child::after{left:0;background:linear-gradient(90deg,rgba(11,10,18,.09),rgba(11,10,18,0))}
+
+/* copertina */
+.cop > .in{align-items:center;text-align:center;padding:11cqw 10cqw 12cqw}
+.cop .logo{--n:7.6cqw}
+.cop .logo .luogo{font-size:1.8cqw;color:inherit;opacity:.62;margin-top:2.4cqw;letter-spacing:.55em}
+.cop .arco{--aw:52cqw;margin-top:auto}
+.cop .tit{font-family:var(--serif);font-variation-settings:'opsz' 28;font-size:11cqw;line-height:1;margin-top:8cqw}
+.cop .cosa{font-family:var(--sans);font-size:2.1cqw;letter-spacing:.32em;padding-left:.32em;opacity:.7;margin-top:3.4cqw}
+
+/* pagina interna */
+.pag > .in{padding:11cqw 10cqw 8.5cqw}
+.pag h4{margin:0;font-family:var(--serif);font-variation-settings:'opsz' 28;font-weight:400;font-size:8.4cqw;line-height:1.05}
+.pag .en{font-family:var(--serif);font-variation-settings:'opsz' 28;font-style:italic;font-size:3.1cqw;line-height:1.3;opacity:.6;margin-top:1.4cqw}
+.stampa h5{margin:6cqw 0 0;font-family:var(--sans);font-weight:400;font-size:1.95cqw;letter-spacing:.32em;line-height:1.6;opacity:.7}
+.voci{list-style:none;margin:1.6cqw 0 0;padding:0}
+.pag .en + .voci{margin-top:5cqw}
+.pag .en + h5{margin-top:5.4cqw}
+.voci li{padding:1.1cqw 0}
+.voci .r{display:flex;align-items:baseline;gap:3cqw}
+.voci b{font-family:var(--serif);font-variation-settings:'opsz' 28;font-weight:400;font-size:3.5cqw;line-height:1.15}
+.voci .r span{margin-left:auto;flex:none;font-family:var(--sans);font-size:2.9cqw;font-variant-numeric:tabular-nums;white-space:nowrap}
+.voci i{display:block;font-family:var(--serif);font-variation-settings:'opsz' 28;font-size:2.45cqw;line-height:1.3;opacity:.62;margin-top:.4cqw}
+.fondo{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:4cqw;font-family:var(--sans);font-size:1.8cqw;letter-spacing:.22em;line-height:1.6}
+.fondo span{opacity:.58}
+.fondo svg{flex:none;width:2.8cqw;height:auto;fill:currentColor;--onda:20}
+
+/* i cartoncini lunghi da tavolo: al calice e il bar */
+.dl > .in{align-items:center;text-align:center;padding:11cqw 10cqw 9cqw}
+.dl .tit{font-family:var(--serif);font-variation-settings:'opsz' 28;font-size:11cqw;line-height:1}
+.dl .cosa{font-family:var(--sans);font-size:2.2cqw;letter-spacing:.32em;padding-left:.32em;opacity:.7;margin-top:3cqw}
+.dl h5{font-size:2.2cqw;margin-top:6.4cqw}
+.dl .cosa + h5{margin-top:8cqw}
+.dl .voci{width:100%;text-align:left;margin-top:1.4cqw}
+.dl .voci li{padding:.95cqw 0}
+.dl .voci b{font-size:4.1cqw}
+.dl .voci .r span{font-size:3.4cqw}
+.dl .voci i{display:inline;font-size:3cqw;margin:0 0 0 1.6cqw}
+.dl .chiusa{font-family:var(--serif);font-variation-settings:'opsz' 28;font-style:italic;font-size:3.1cqw;line-height:1.4;opacity:.7;margin-top:6cqw;text-wrap:balance}
+.dl .logo{margin-top:auto;--n:6.4cqw}
+
+/* la locandina A3 per la porta: la stessa dei social, un po' più alta */
+.p.a3{flex:none;width:min(360px,86vw);aspect-ratio:297/420;box-shadow:0 40px 80px -36px rgba(0,0,0,.85)}
+.p.a3.f-notte{box-shadow:0 0 0 1px #26232e,0 40px 80px -36px rgba(0,0,0,.85)}
+.p.a3 .parola{--pt:31cqw}
+.p.a3 .corpo{bottom:14cqw}
+.p.a3 .sfuma{height:66cqw}
+.loc .inglese{font-family:var(--serif);font-variation-settings:'opsz' 28;font-style:italic;font-size:3.1cqw;line-height:1.3;opacity:.72;margin-top:2.6cqw}
+
+/* il programma delle feste, A3 in vetrina */
+.mese .corpo{position:absolute;inset:22cqw 6.5cqw 13cqw;display:flex;flex-direction:column}
+.p.a3.mese .corpo{bottom:13cqw}
+.mese .tit{font-family:var(--serif);font-variation-settings:'opsz' 28;font-size:9cqw;line-height:1}
+.mese .quando{font-family:var(--sans);font-size:2.1cqw;letter-spacing:.24em;opacity:.7;margin:2.2cqw 0 4cqw}
+.mese ol{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.mese li{display:grid;grid-template-columns:13cqw 1fr auto;align-items:baseline;gap:2.6cqw;padding:.55cqw 0;border-top:1px solid color-mix(in srgb,currentColor 16%,transparent)}
+.mese li:last-child{border-bottom:1px solid color-mix(in srgb,currentColor 16%,transparent)}
+.mese .g{display:flex;align-items:baseline;gap:1.4cqw;font-family:var(--sans);font-size:1.8cqw;letter-spacing:.18em}
+.mese .g b{font-family:var(--serif);font-variation-settings:'opsz' 28;font-weight:400;font-size:4cqw;letter-spacing:0;line-height:1}
+.mese .x{font-family:var(--serif);font-variation-settings:'opsz' 28;font-size:3.5cqw;line-height:1.15}
+.mese .gen{font-family:var(--serif);font-variation-settings:'opsz' 28;font-style:italic;font-size:2.7cqw;opacity:.62;white-space:nowrap;text-align:right}
+.mese li.festa .x{font-style:italic}
+
+@media (max-width:760px){
+  .carte.scorri{flex-wrap:nowrap;justify-content:flex-start;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -16px;padding:4px 7vw 30px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .carte.scorri .libretto{display:contents}
+  .carte.scorri .stampa,.carte.scorri .p{scroll-snap-align:center}
+  .carte.scorri .stampa,.carte.scorri .p.a3{width:86vw}
+  .libretto .stampa::after{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- La "r" di Riverside che è una nota: stesso peso delle lettere del Bodoni -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="r-nota" viewBox="0 -760 470 1000">
+      <ellipse cx="176.0" cy="-62.0" rx="102.8" ry="69.3" transform="rotate(-22 176.0 -62.0)"/>
+      <rect x="238.3" y="-461.9" width="36" height="393.2"/>
+      <path d="M238.3 -461.9L274.3 -461.9C287.7 -361.4 415.0 -339.0 381.5 -182.6C370.4 -272.0 314.5 -305.5 274.3 -316.7L238.3 -316.7Z"/>
+      <g style="fill:none;stroke:currentColor;stroke-width:var(--onda,8.5);stroke-linecap:round"><path d="M57.6 51.9C102.3 27.4 147.0 27.4 191.6 51.9S281.0 76.5 325.7 51.9S392.7 27.4 415.0 40.8"/><path d="M102.3 96.6C138.0 76.5 173.8 76.5 209.5 96.6S281.0 116.7 316.7 96.6S361.4 83.2 381.5 89.9"/></g>
+    </symbol>
+    <symbol id="nota-galleggia" viewBox="30 -500 410 640">
+      <ellipse cx="176.0" cy="-62.0" rx="102.8" ry="69.3" transform="rotate(-22 176.0 -62.0)"/>
+      <rect x="238.3" y="-461.9" width="36" height="393.2"/>
+      <path d="M238.3 -461.9L274.3 -461.9C287.7 -361.4 415.0 -339.0 381.5 -182.6C370.4 -272.0 314.5 -305.5 274.3 -316.7L238.3 -316.7Z"/>
+      <g style="fill:none;stroke:currentColor;stroke-width:var(--onda,8.5);stroke-linecap:round"><path d="M57.6 51.9C102.3 27.4 147.0 27.4 191.6 51.9S281.0 76.5 325.7 51.9S392.7 27.4 415.0 40.8"/><path d="M102.3 96.6C138.0 76.5 173.8 76.5 209.5 96.6S281.0 116.7 316.7 96.6S361.4 83.2 381.5 89.9"/></g>
+    </symbol>
+    <symbol id="onde" viewBox="45 20 382 90"><path d="M57.6 51.9C102.3 27.4 147.0 27.4 191.6 51.9S281.0 76.5 325.7 51.9S392.7 27.4 415.0 40.8"/><path d="M102.3 96.6C138.0 76.5 173.8 76.5 209.5 96.6S281.0 116.7 316.7 96.6S361.4 83.2 381.5 89.9"/></symbol>
+    <!-- Icone delle storie in evidenza: tratto fine e uniforme, come le onde del logo -->
+    <symbol id="ic-luna" viewBox="0 0 48 48"><path d="M21.9 10.2A14 14 0 1 0 37.2 28.6A12 12 0 0 1 21.9 10.2Z"/><path d="M37 8.5v5M34.5 11h5"/></symbol>
+    <symbol id="ic-fiamma" viewBox="0 0 48 48"><path d="M24 41C16.5 41 12.5 36.3 12.5 30.6C12.5 24.4 17.6 21.4 19.3 15.4C21 18 22.1 20.4 22.4 22.8C25.4 19.6 27.2 14.6 26.3 7.5C32.4 11.6 35.5 18.6 35.5 26.4C35.5 35.8 30.6 41 24 41Z"/><path d="M24 41C21 41 19.4 38.8 19.4 36.4C19.4 33.2 22 31.6 23.6 28.6C26.4 31.4 28.6 33.6 28.6 36.4C28.6 39 26.8 41 24 41Z"/></symbol>
+    <symbol id="ic-bottiglia" viewBox="0 0 48 48"><path d="M21 6.5H27V15C27 17.2 32 19 32 24.5V39.5A2 2 0 0 1 30 41.5H18A2 2 0 0 1 16 39.5V24.5C16 19 21 17.2 21 15Z"/><path d="M16 27.5H32M16 35H32"/></symbol>
+    <symbol id="ic-coppa" viewBox="0 0 48 48"><path d="M11.5 13H36.5C36.5 20.5 31 25.5 24 25.5C17 25.5 11.5 20.5 11.5 13Z"/><path d="M24 25.5V39M17.5 39.5H30.5"/></symbol>
+    <symbol id="ic-stella" viewBox="0 0 48 48"><path d="M24 7C25 16.5 28.5 21 39 24C28.5 27 25 31.5 24 41C23 31.5 19.5 27 9 24C19.5 21 23 16.5 24 7Z"/><path d="M37.5 9.5v4M35.5 11.5h4M10.5 34.5v4M8.5 36.5h4"/></symbol>
+    <symbol id="ic-calici" viewBox="0 0 48 48"><g transform="rotate(10 16 39)"><path d="M13 9H19L18.4 21.5A2.4 2.4 0 0 1 13.6 21.5Z"/><path d="M16 23.9V38.5M12.5 39H19.5"/></g><g transform="rotate(-10 32 39)"><path d="M29 9H35L34.4 21.5A2.4 2.4 0 0 1 29.6 21.5Z"/><path d="M32 23.9V38.5M28.5 39H35.5"/></g><path d="M24 2.5V5.5M20.3 4.2L21.6 6.4M27.7 4.2L26.4 6.4"/></symbol>
+  </defs>
+</svg>
+
+<!-- ===================== PRIMA PARTE: IL LOGO (uguale alla pagina del logo) ===================== -->
+<section class="apertura" id="apertura">
+  <canvas class="cielo" data-seme="7" data-cometa data-quiete aria-hidden="true"></canvas>
+  <div class="bozza"><span>IL LOGO · NOTTE</span><span>BOZZA DI IMMAGINE<span class="data"> · DICEMBRE 2026</span></span></div>
+  <div class="logo" role="img" aria-label="Riverside Note, Venezia">
+    <div class="nome entra">Rive<svg class="nr" viewBox="0 0 470 1000" aria-hidden="true"><use href="#r-nota"/></svg><span class="sr">r</span>side <em>Note</em></div>
+    <div class="luogo entra e2">VENEZIA</div>
+  </div>
+</section>
+
+<section class="velluto">
+  <p class="voce">IL LOGO · VELLUTO</p>
+  <div class="logo" role="img" aria-label="Riverside Note, Venezia">
+    <div class="nome">Rive<svg class="nr" viewBox="0 0 470 1000" aria-hidden="true"><use href="#r-nota"/></svg><span class="sr">r</span>side <em>Note</em></div>
+    <div class="luogo">VENEZIA</div>
+  </div>
+</section>
+
+<section class="carta">
+  <p class="voce">IL LOGO · CREMA</p>
+  <div class="logo" role="img" aria-label="Riverside Note, Venezia">
+    <div class="nome">Rive<svg class="nr" viewBox="0 0 470 1000" aria-hidden="true"><use href="#r-nota"/></svg><span class="sr">r</span>side <em>Note</em></div>
+    <div class="luogo">VENEZIA</div>
+  </div>
+</section>
+
+<section class="minilogo" aria-label="Il mini logo">
+  <p class="voce">IL MINI LOGO</p>
+  <div class="fila">
+    <div class="quadro q-notte"><svg viewBox="0 0 410 640" role="img" aria-label="Mini logo su notte"><use href="#nota-galleggia"/></svg></div>
+    <div class="quadro q-velluto"><svg viewBox="0 0 410 640" role="img" aria-label="Mini logo su velluto"><use href="#nota-galleggia"/></svg></div>
+    <div class="quadro q-crema"><svg viewBox="0 0 410 640" role="img" aria-label="Mini logo su crema"><use href="#nota-galleggia"/></svg></div>
+  </div>
+  <p class="didascalia" style="margin:0">LA NOTA CHE GALLEGGIA</p>
+</section>
+
+<section class="colori" aria-label="I tre colori">
+  <p class="voce">I COLORI</p>
+  <div class="colore c1">
+    <canvas class="cielo" data-seme="21" aria-hidden="true"></canvas>
+    <b>Notte</b><span>#0B0A12</span>
+  </div>
+  <div class="colore c2"><b>Velluto</b><span>#5B1730</span></div>
+  <div class="colore c3"><b>Crema</b><span>#F3EDE2</span></div>
+</section>
+
+<section class="caratteri" aria-label="I due caratteri">
+  <p class="voce">I CARATTERI</p>
+  <div class="wrap">
+    <div class="car">
+      <div class="chi">BODONI MODA<br>logo e titoli</div>
+      <div class="es1">Stasera <em>dal vivo</em></div>
+    </div>
+    <div class="car">
+      <div class="chi">JOST<br>informazioni</div>
+      <div class="es2">Sabato 19 dicembre · ore 21:00<small>CENA E MUSICA · PRENOTA IL TAVOLO</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SECONDA PARTE: I SOCIAL ===================== -->
+<section class="capitolo" aria-label="I social">
+  <canvas class="cielo" data-seme="11" data-quiete aria-hidden="true"></canvas>
+  <p class="voce">I SOCIAL</p>
+  <h2>Una serata diversa ogni sera, <em>sempre con la stessa voce</em></h2>
+</section>
+
+<section class="sezione" aria-label="Le locandine delle serate">
+  <p class="voce">LE SERATE</p>
+  <h3>Ogni sera <em>la sua locandina</em></h3>
+  <p class="spiega">Il foglio è sempre lo stesso: il logo, la data in alto a destra, i due caratteri. Cambiano l'artista, la parola del suo genere e il colore. Se la foto dell'artista non c'è, resta la parola.</p>
+  <div class="settimana scorri" id="settimana"></div>
+  <p class="legenda"><span><b>NOTTE</b> · JAZZ E SWING</span><span><b>VELLUTO</b> · SOUL, BLUES E ROCK</span><span><b>CREMA</b> · ACUSTICO, BOSSA E JAM</span></p>
+</section>
+
+<section class="sezione" aria-label="Le storie Instagram">
+  <p class="voce">LE STORIE</p>
+  <h3>Ogni giorno, <em>nelle storie</em></h3>
+  <p class="spiega">La locandina della sera, il programma del lunedì, una bottiglia della cantina, le foto del giorno dopo.</p>
+  <div class="storie-tel scorri" id="storie"></div>
+</section>
+
+<section class="sezione" aria-label="Il feed di Instagram">
+  <p class="voce">IL FEED</p>
+  <h3>Due settimane <em>tipo</em></h3>
+  <p class="spiega">Il lunedì il programma, poi le serate con l'artista, la cantina, la brace e il giorno dopo. Le serate senza foto restano nelle storie.</p>
+  <div class="feed" id="feed"></div>
+</section>
+
+<section class="sezione" aria-label="Il profilo Instagram">
+  <p class="voce">IL PROFILO</p>
+  <h3>Il profilo, <em>tutto insieme</em></h3>
+  <p class="spiega">Il mini logo, le storie in evidenza con le icone nuove, gli ultimi post.</p>
+  <div class="profilo-zona">
+    <div class="tel" role="img" aria-label="Il profilo Instagram di Riverside Note nel nuovo stile, su un iPhone">
+      <div class="schermo">
+        <div class="stato"><span>9:41</span><svg viewBox="0 0 26 12" aria-hidden="true"><rect x=".5" y=".5" width="22" height="11" rx="3"/><rect x="2.5" y="2.5" width="15" height="7" rx="1.5" fill="currentColor" stroke="none"/><path d="M24.5 4.5v3"/></svg></div>
+        <div class="ig-barra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>riverside_note</span><svg class="dx" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="19" cy="12" r="1" fill="currentColor"/></svg></div>
+        <div class="ig-testa">
+          <div class="ig-avatar"><svg viewBox="0 0 410 640" aria-hidden="true"><use href="#nota-galleggia"/></svg></div>
+          <div class="ig-num"><div><b>84</b>post</div><div><b>816</b>follower</div><div><b>189</b>seguiti</div></div>
+        </div>
+        <div class="ig-bio">
+          <b>Riverside Note</b>
+          <span class="cat">Ristorante</span><br>
+          Musica dal vivo ogni sera, dalle 20<br>
+          Brace, griglia al tavolo e grandi vini<br>
+          Lista di Spagna 158/A, Venezia<br>
+          <span class="link">riversidenote.it</span>
+        </div>
+        <div class="ig-bottoni"><span>Segui</span><span>Messaggio</span><span>Prenota</span></div>
+        <div class="ig-ev">
+          <div><i><svg class="ic" aria-hidden="true"><use href="#ic-luna"/></svg></i>Stasera</div>
+          <div><i><svg class="ic" aria-hidden="true"><use href="#ic-fiamma"/></svg></i>Brace</div>
+          <div><i><svg class="ic" aria-hidden="true"><use href="#ic-bottiglia"/></svg></i>Cantina</div>
+          <div><i><svg class="ic" aria-hidden="true"><use href="#ic-coppa"/></svg></i>Bar</div>
+          <div><i><svg class="ic" aria-hidden="true"><use href="#ic-stella"/></svg></i>Il locale</div>
+          <div><i><svg class="ic" aria-hidden="true"><use href="#ic-calici"/></svg></i>Eventi</div>
+        </div>
+        <div class="ig-tab">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17"/><path d="M9.2 3.5v17M14.8 3.5v17M3.5 9.2h17M3.5 14.8h17"/></svg></span>
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></span>
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="12" cy="10" r="2.6"/><path d="M7.5 18c.8-2.4 2.5-3.6 4.5-3.6s3.7 1.2 4.5 3.6"/></svg></span>
+        </div>
+        <div class="griglia" id="griglia"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TERZA PARTE: GLI STAMPATI ===================== -->
+<section class="capitolo" aria-label="Gli stampati">
+  <canvas class="cielo" data-seme="17" data-quiete aria-hidden="true"></canvas>
+  <p class="voce">GLI STAMPATI</p>
+  <h2>Sul tavolo e alla porta, <em>la stessa voce</em></h2>
+</section>
+
+<section class="sezione" aria-label="Il biglietto da visita">
+  <p class="voce">IL BIGLIETTO</p>
+  <h3>Il biglietto <em>da visita</em></h3>
+  <p class="spiega">Davanti il logo sul velluto, dietro l'indirizzo e gli orari sulla crema.</p>
+    <div class="fila">
+      <div class="foglio biglietto bv-fronte f-velluto" role="img" aria-label="Biglietto da visita, fronte: Riverside Note, Venezia"><div>
+        <div class="logo"><div class="nome">Rive<svg class="nr" viewBox="0 0 470 1000" aria-hidden="true"><use href="#r-nota"/></svg><span class="sr">r</span>side <em>Note</em></div><div class="luogo">VENEZIA</div></div>
+      </div></div>
+      <div class="foglio biglietto bv-retro f-crema" role="img" aria-label="Biglietto da visita, retro"><div>
+        <div class="testa"><div class="nome">Rive<svg class="nr" viewBox="0 0 470 1000" aria-hidden="true"><use href="#r-nota"/></svg><span class="sr">r</span>side <em>Note</em></div><div class="cosa jost">BRACE · COCKTAIL · MUSICA DAL VIVO</div></div>
+        <div class="righe">Lista di Spagna 158/A, 30121 Venezia<br>+39 041 528 7800<br><span>Dalle 11:30 alle 2:00 · chiuso il mercoledì</span></div>
+      </div></div>
+    </div>
+  <p class="didascalia">85 × 55 MM</p>
+</section>
+
+<section class="sezione" aria-label="Il menu della cucina">
+  <p class="voce">IL MENU</p>
+  <h3>Il menu <em>della cucina</em></h3>
+  <p class="spiega">Un libretto con le voci e i prezzi della vostra carta di oggi. Il colore dice cosa c'è dentro: crema la cucina, velluto i vini, notte il bar.</p>
+  <div class="carte scorri" id="menu-cucina"></div>
+  <p class="didascalia">LIBRETTO A5 · LA COPERTINA E DUE PAGINE D’ESEMPIO</p>
+</section>
+
+<section class="sezione" aria-label="La carta dei vini">
+  <p class="voce">LA CANTINA</p>
+  <h3>La carta <em>dei vini</em></h3>
+  <p class="spiega">Lo stesso libretto, in velluto. Dentro, lo champagne e i grandi rossi della cantina.</p>
+  <div class="carte scorri" id="menu-vini"></div>
+  <p class="didascalia">LIBRETTO A5 · 148 × 210 MM</p>
+</section>
+
+<section class="sezione" aria-label="I cartoncini da tavolo">
+  <p class="voce">SUL TAVOLO</p>
+  <h3>Al calice <em>e al bar</em></h3>
+  <p class="spiega">Due cartoncini lunghi da lasciare sul tavolo: i vini al calice e i cocktail della casa.</p>
+  <div class="carte scorri" id="cartoncini"></div>
+  <p class="didascalia">CARTONCINO 99 × 210 MM</p>
+</section>
+
+<section class="sezione" aria-label="Le locandine stampate">
+  <p class="voce">LE LOCANDINE</p>
+  <h3>Alla porta <em>e in vetrina</em></h3>
+  <p class="spiega">La locandina della sera è la stessa dei social, con una riga in inglese per chi passa in Lista di Spagna. Accanto, il programma delle feste.</p>
+  <div class="carte scorri" id="locandine"></div>
+  <p class="didascalia">A3 · 297 × 420 MM</p>
+</section>
+
+<footer>
+  <span>Bozza grafica di Enrico Di Franco per Riverside Note</span>
+  <span>Nomi degli artisti inventati · foto, voci e prezzi dai vostri materiali</span>
+</footer>
+
+<script>
+// I social: tutti i fogli nascono dagli stessi pochi modelli (nomi degli artisti inventati)
+(() => {
+  const LOGO = '<div class="nome">Rive<svg class="nr" viewBox="0 0 470 1000" aria-hidden="true"><use href="#r-nota"/></svg><span class="sr">r</span>side <em>Note</em></div>';
+  const onde = '<svg class="onde-d" aria-hidden="true"><use href="#onde"/></svg>';
+  const dt = (g, n, m) => `<div class="dt"><small>${g}</small><b>${n}</b><small>${m}</small></div>`;
+  const testa = d => `<div class="testa">${LOGO}${d || ''}</div>`;
+  const piede = '<div class="piede"><span>LISTA DI SPAGNA 158/A</span><span>041 528 7800</span></div>';
+  const foglio = (cls, label, html) => `<div class="p ${cls}" role="img" aria-label="${label}"><div class="in">${html}</div></div>`;
+
+  // La serata: sempre lo stesso foglio
+  const serata = (s, st) => foglio(`loc${st ? ' st' : ''} f-${s.col}${s.art ? '' : ' solo'}`,
+    `Locandina di ${s.giorno.toLowerCase()} ${s.n} ${s.mese || 'dicembre'}: ${s.a} ${s.b}`,
+    testa(dt(s.giorno, s.n, s.mese ? s.mese.toUpperCase() : 'DICEMBRE')) +
+    `<div class="parola${s.dritta ? ' dritta' : ''}" data-parola>${s.gen}</div>` +
+    (s.art ? `<img class="art${s.lato ? ' a-' + s.lato : ''}" src="img/art/${s.art}.webp" alt="" style="--h:${s.h};--x:${s.x || '0cqw'}" loading="lazy" decoding="async"><div class="sfuma"></div>` : '') +
+    `<div class="corpo"><div class="chi">${s.a} <em>${s.b}</em></div><div class="ora">${(st && s.oraSt) || s.ora || 'DALLE 20 ALLE 23'}</div>${s.poi ? `<div class="poi">${s.poi}</div>` : ''}${s.en ? `<div class="inglese">${s.en}</div>` : ''}</div>` +
+    (st ? '' : piede));
+
+  // Il programma della settimana
+  const sett = (dal, al, righe, col, st) => foglio(`sett${st ? ' st' : ''} f-${col}`, `Il programma della settimana, dal ${dal} al ${al} dicembre`,
+    testa() + `<div class="corpo"><div class="tit">La <em>settimana</em></div><div class="quando">DAL ${dal} AL ${al} DICEMBRE · DALLE 20</div><ol>` +
+    righe.map(([g, n, x, sub, ch]) => `<li${ch ? ' class="chiuso"' : ''}><span class="g">${g}<b>${n}</b></span><span class="x">${x}${sub ? `<small>${sub}</small>` : ''}</span></li>`).join('') +
+    `</ol></div>` + (st ? '' : piede));
+
+  // Foto ad arco e foto piena (solo foto vere)
+  const arco = (col, label, img, kick, tit, sub, stile, st) => foglio(`pa${st ? ' st' : ''} f-${col}`, label,
+    testa() + `<div class="corpo"><img class="arco" src="img/f/${img}.jpg" alt="" style="${stile || ''}" loading="lazy" decoding="async"><div class="kick">${kick}</div><div class="tit">${tit}</div><div class="sub">${sub}</div></div>`);
+  const piena = (label, img, kick, tit, sub, pos, cls) => foglio(`pf${cls ? ' ' + cls : ''}`, label,
+    `<img class="ph" src="img/${img}.jpg" alt="" style="object-position:${pos || '50% 50%'}" loading="lazy" decoding="async"><div class="velo"></div><div class="sfuma"></div>` + testa() +
+    `<div class="corpo"><div class="kick">${kick}</div><div class="tit">${tit}</div>${sub ? `<div class="sub">${sub}</div>` : ''}</div>`);
+
+  // ---------- la settimana dal 14 al 20 dicembre ----------
+  const S = {
+    lun: { giorno: 'LUNEDÌ', n: '14', gen: 'soul', a: 'Le', b: 'Calli', col: 'velluto' },
+    mar: { giorno: 'MARTEDÌ', n: '15', gen: 'jam', a: 'La jam', b: 'del martedì', col: 'crema', poi: 'PALCO APERTO A CHI SUONA' },
+    gio: { giorno: 'GIOVEDÌ', n: '17', gen: 'jazz', a: 'Sestiere', b: 'Trio', col: 'notte', art: '02', h: '84cqw', lato: 'dx', poi: 'DALLE 23 RIVEROKE' },
+    ven: { giorno: 'VENERDÌ', n: '18', gen: 'blues', a: 'Fondamenta', b: 'Blues Band', col: 'velluto', art: '15', h: '80cqw', oraSt: 'STASERA DALLE 20 ALLE 23' },
+    sab: { giorno: 'SABATO', n: '19', gen: 'swing', a: 'Velvet', b: 'Quartet', col: 'notte', art: '81', h: '80cqw', x: '7cqw', poi: 'DALLE 23 DJ SET' },
+    dom: { giorno: 'DOMENICA', n: '20', gen: 'bossa', a: 'Terà', b: 'Bossa Duo', col: 'crema' },
+  };
+  const capodanno = { giorno: 'GIOVEDÌ', n: '31', gen: '2027', dritta: 1, a: 'Capodanno', b: 'al Riverside', col: 'velluto', ora: 'CENA E MUSICA DAL VIVO', poi: 'FINO ALLE 2 · SU PRENOTAZIONE' };
+  const W1 = [['LUN', '14', 'Le Calli', 'soul'], ['MAR', '15', 'La jam del martedì', 'palco aperto'], ['MER', '16', 'Chiuso', '', 1],
+    ['GIO', '17', 'Sestiere Trio', 'jazz · dalle 23 Riveroke'], ['VEN', '18', 'Fondamenta Blues Band', 'blues'],
+    ['SAB', '19', 'Velvet Quartet', 'swing · dalle 23 DJ set'], ['DOM', '20', 'Terà Bossa Duo', 'bossa nova']];
+  const W2 = [['LUN', '21', 'Notturno Duo', 'piano e voce'], ['MAR', '22', 'La jam del martedì', 'palco aperto'], ['MER', '23', 'Chiuso', '', 1],
+    ['GIO', '24', 'Le Calli', 'soul · la vigilia'], ['VEN', '25', 'Notturno Duo', 'il pranzo e la sera di Natale'],
+    ['SAB', '26', 'Ottoni di Cannaregio', 'swing · dalle 23 DJ set'], ['DOM', '27', 'Laguna Acoustic', 'acustico']];
+
+  document.getElementById('settimana').innerHTML = ['lun', 'mar', 'gio', 'ven', 'sab', 'dom'].map(k => serata(S[k])).join('');
+
+  // ---------- le storie, dentro al telefono ----------
+  const nota = '<svg viewBox="0 0 410 640" aria-hidden="true"><use href="#nota-galleggia"/></svg>';
+  const storia = (dentro, quale, quante, ora, adesivo) => `<div class="tel" role="img" aria-label="Storia Instagram"><div class="schermo">
+    <div class="stato"><span>9:41</span><svg viewBox="0 0 26 12" aria-hidden="true"><rect x=".5" y=".5" width="22" height="11" rx="3"/><rect x="2.5" y="2.5" width="15" height="7" rx="1.5" fill="currentColor" stroke="none"/><path d="M24.5 4.5v3"/></svg></div>
+    <div class="storia">${dentro}
+      <div class="ui-top" aria-hidden="true"><div class="barre">${Array.from({ length: quante }, (_, i) => `<i class="${i < quale ? 'pieno' : i === quale ? 'meta' : ''}"></i>`).join('')}</div>
+        <div class="chi-ig"><span class="av">${nota}</span><b>riverside_note</b><span class="t">${ora}</span><svg class="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></div></div>
+      ${adesivo ? `<div class="adesivo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>${adesivo}</div>` : ''}
+    </div>
+    <div class="ui-giu" aria-hidden="true"><span class="campo">Invia un messaggio</span>
+      <svg viewBox="0 0 24 24"><path d="M12 20.3C6.4 16.6 3 13.4 3 9.4 3 6.8 5 4.8 7.5 4.8c1.9 0 3.5 1.1 4.5 2.7 1-1.6 2.6-2.7 4.5-2.7C19 4.8 21 6.8 21 9.4c0 4-3.4 7.2-9 10.9z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M21 3.5L3.5 10.2l7 3 3 7zM21 3.5l-10.5 9.7"/></svg></div>
+  </div></div>`;
+  document.getElementById('storie').innerHTML = [
+    storia(serata(S.ven, 1), 0, 3, '2 h', 'PRENOTA UN TAVOLO'),
+    storia(sett('14', '20', W1, 'crema', 1), 0, 2, '5 h'),
+    storia(arco('velluto', 'Storia: una bottiglia della cantina', '27', 'DALLA CANTINA', 'Château <em>Margaux</em> 2017', 'In carta con Lafite Rothschild 1988 e Masseto', '--aw:58cqw;object-position:20% 30%', 1), 1, 3, '7 h'),
+    storia(piena('Storia: il giorno dopo', 'f/45', 'IERI SERA', 'Grazie <em>a chi c’era</em>', 'Stasera si ricomincia, dalle 20', '50% 50%', 'st alto'), 2, 4, '20 h'),
+  ].join('');
+
+  // ---------- il feed: due settimane, dal più recente ----------
+  const FEED = [
+    sett('21', '27', W2, 'crema'),
+    serata(capodanno),
+    piena('Il tomahawk', 'f/32', 'LA BRACE', 'Il tomahawk <em>per due</em>', 'Tagliato al tavolo', '50% 50%'),
+    serata(S.sab),
+    piena('Il giorno dopo', 'f/45', 'IERI SERA', 'Grazie <em>a chi c’era</em>', 'Musica dal vivo ogni sera, dalle 20', '50% 50%', 'alto'),
+    arco('velluto', 'La cantina', '27', 'LA CANTINA', 'Château <em>Margaux</em> 2017', 'In carta con Lafite Rothschild 1988, Opus One e Masseto'),
+    serata(S.ven),
+    arco('crema', 'La griglia al tavolo', '34', 'LA GRIGLIA AL TAVOLO', 'Il Wagyu A5 <em>si cuoce davanti a te</em>', 'Ogni sera, fino alle 23'),
+    serata(S.gio),
+    sett('14', '20', W1, 'crema'),
+    piena('La cantina', 'f/57', 'LA CANTINA', 'Opus <em>One</em> 2019', 'Dalla California, accanto ai grandi di Bordeaux', '28% 50%'),
+    piena('Il bancone', 'f/52', 'IL BAR', 'Il bancone <em>è aperto</em>', 'Fino alle 2 di notte'),
+  ];
+  document.getElementById('feed').innerHTML = FEED.join('');
+  // nel telefono: gli stessi post, come si vedono sul profilo
+  document.getElementById('griglia').innerHTML = FEED.join('').replace(/ role="img" aria-label="[^"]*"/g, ' aria-hidden="true"');
+
+  // ---------- gli stampati: menu, carta dei vini, cartoncini, locandine (voci e prezzi veri) ----------
+  const NOTA = '<svg viewBox="0 0 410 640" aria-hidden="true"><use href="#nota-galleggia"/></svg>';
+  const voci = (l, inl) => `<ul class="voci">${l.map(([b, i, p]) => `<li><div class="r"><b>${b}</b>${inl && i ? `<i>${i}</i>` : ''}${p ? `<span>${p}</span>` : ''}</div>${!inl && i ? `<i>${i}</i>` : ''}</li>`).join('')}</ul>`;
+  const gruppi = (g, inl) => g.map(([h, l]) => (h ? `<h5>${h}</h5>` : '') + voci(l, inl)).join('');
+  const carta = (cls, label, html) => `<div class="stampa ${cls}" role="group" aria-label="${label}"><div class="in">${html}</div></div>`;
+  const copertina = (col, label, img, pos, tit, cosa) => carta(`a5 cop f-${col}`, label,
+    `<div class="logo">${LOGO}<div class="luogo">VENEZIA</div></div><img class="arco" src="${img}" alt="" style="object-position:${pos}" loading="lazy" decoding="async"><div class="tit">${tit}</div><div class="cosa">${cosa}</div>`);
+  const pagina = (col, label, h4, en, g, fondo) => carta(`a5 pag f-${col}`, label,
+    `<h4>${h4}</h4><div class="en">${en}</div>${gruppi(g)}<div class="fondo"><span>${fondo}</span>${NOTA}</div>`);
+  const libretto = (...p) => `<div class="libretto">${p.join('')}</div>`;
+  const cartoncino = (col, label, tit, cosa, g, chiusa) => carta(`dl f-${col}`, label,
+    `<div class="tit">${tit}</div><div class="cosa">${cosa}</div>${gruppi(g, 1)}${chiusa ? `<div class="chiusa">${chiusa}</div>` : ''}<div class="logo">${LOGO}</div>`);
+
+  document.getElementById('menu-cucina').innerHTML =
+    copertina('crema', 'Menu della cucina, copertina', 'img/f/34.jpg', '50% 55%', 'La <em>cucina</em>', 'MENU · FOOD') +
+    libretto(
+      pagina('crema', 'Menu della cucina, pagina della carne', 'La <em>carne</em>', 'Meat', [
+        ['FROLLATE A SECCO', [['Rubia Gallega', 'al peso', '13 all’etto'], ['Angus', 'al peso', '10 all’etto']]],
+        ['I SECONDI', [['Tagliata di Angus', 'con verdure', '35'], ['Tagliata di maiale iberico', 'con patate al forno', '35'],
+          ['Costolette d’agnello', '', '28'], ['Filetto di Angus', 'al pepe verde', '38']]],
+      ], 'COPERTO 5 · PREZZI IN EURO'),
+      pagina('crema', 'Menu della cucina, pagina della griglia al tavolo', 'La griglia <em>al tavolo</em>', 'Yakiniku, cooked at your table', [
+        [null, [
+          ['Atsugiri Gyutan', 'lingua di manzo, taglio spesso', '14'],
+          ['Angus Nakaochi Karubi', 'intercostali di Angus', '14'],
+          ['Poraku Ribu Roll', 'rotolo di costine di manzo polacco', '14'],
+          ['Angus Saikoro Steak', 'bocconcini di Angus', '16'],
+          ['Angus Karubi Senba', 'costine di Angus senza osso, marezzate', '18'],
+          ['Atsugiri Denba Suteki', 'Denver steak, taglio spesso', '20'],
+          ['Lamb Chokkai', 'costine d’agnello al teriyaki', '28'],
+          ['Iberiko Poruku Ribu', 'costine di maiale iberico', '28'],
+          ['Wagyu A3 · A5', 'salsa al vino rosso, polvere d’oro edibile, pompelmo e osmanthus', '50 · 65'],
+        ]],
+      ], 'ALLERGENI: CHIEDETE AL PERSONALE'));
+
+  document.getElementById('menu-vini').innerHTML =
+    copertina('velluto', 'Carta dei vini, copertina', 'img/menu-cantina.jpg', '50% 50%', 'La <em>cantina</em>', 'CARTA DEI VINI · WINE LIST') +
+    libretto(
+      pagina('velluto', 'Carta dei vini, pagina dello champagne', 'Lo <em>champagne</em>', 'Champagne, France', [
+        [null, [
+          ['Pierre Trichet', 'Zéro Dosage · Premier Cru', '110'],
+          ['Jacques Copin 2013', 'Brut Nature · Millésime', '150'],
+          ['Lallier Loridon', 'Extra Brut', '280'],
+          ['Pommery Cuvée Louise', '', '460'],
+          ['Dom Pérignon 2015', 'Vintage', '500'],
+          ['Armand de Brignac', 'Brut Gold', '800'],
+          ['Armand de Brignac', 'Brut Rosé', '1.200'],
+        ]],
+      ], 'PREZZI IN EURO, A BOTTIGLIA'),
+      pagina('velluto', 'Carta dei vini, pagina dei grandi rossi', 'I grandi <em>rossi</em>', 'Great reds', [
+        [null, [
+          ['Tignanello 2023', 'Antinori · Toscana', '450'],
+          ['Poggio di Sotto 2019', 'Brunello di Montalcino', '800'],
+          ['Sassicaia 2022', 'Tenuta San Guido · Bolgheri', '850'],
+          ['Opus One 2019', 'Napa Valley · California', '1.200'],
+          ['Masseto 2022', 'Toscana', '1.500'],
+          ['Château Margaux 2017', 'Margaux · Bordeaux', '1.900'],
+          ['Prieuré-Roch Les Suchots 2001', 'Vosne-Romanée Premier Cru · Borgogna', '4.500'],
+          ['Château Lafite Rothschild 1988', 'Pauillac · Bordeaux', '6.000'],
+        ]],
+      ], 'COPERTO 5 · 3,50 PER CHI BEVE SOLTANTO'));
+
+  document.getElementById('cartoncini').innerHTML =
+    cartoncino('velluto', 'Cartoncino dei vini al calice', 'Al <em>calice</em>', 'BY THE GLASS', [
+      ['BOLLICINE', [['Prosecco Superiore', 'Valdobbiadene', '5,90'], ['Prosecco Superiore', 'De Stefani', '8'], ['Valdobbiadene', 'Mongarda', '10'], ['Trentodoc', 'Maso Martis', '14']]],
+      ['BIANCHI E ROSATI', [['Pinot Grigio', 'Venica', '6,50'], ['Gewürztraminer', '', '6,50'], ['Lugana', '', '6,50'], ['Chiaretto di Bardolino', '', '6,50'],
+        ['Soave Classico', 'Ca’ Visco', '8'], ['Pallido', 'Capecci', '8'], ['Moscato d’Asti', 'dolce', '8'], ['Chardonnay', '', '8,50'], ['Ribolla Gialla', 'Marco Sara', '10']]],
+      ['ROSSI', [['Cabernet Sauvignon', 'Terre More', '5,50'], ['Chianti Classico', 'Castellare', '15'], ['Valpolicella Classico', 'Vajol', '15'], ['Amarone', 'Corte Giara', '18']]],
+    ]) +
+    cartoncino('notte', 'Cartoncino del bar', 'Il <em>bar</em>', 'COCKTAIL · DRINKS', [
+      ['DELLA CASA', [['Venetian Boulevardier', '', '16'], ['Treviso Sour', '', '16'], ['Golden Fog', '', '16'], ['Winter Garden', '', '16'], ['Pumpkin &amp; Smoke', '', '16'],
+        ['Porcini Old Fashioned', '', '15'], ['Purple Martini', '', '15'], ['Indian Paloma', '', '15'], ['Red Margarita', '', '15'], ['Cucumber Tonic', '', '15'], ['Blossom', '', '15']]],
+      ['SENZA ALCOL', [['Ruby Garden', '', '10'], ['Pumpkin Mule', '', '10'], ['Treviso Citrus &amp; Tonic', '', '10'], ['Virgin Mojito', '', '10'], ['Gin Tonic 0.0', '', '10'], ['Virgin Colada', '', '9']]],
+    ], 'I classici da 10 a 14. Birre, gin e whisky nella carta del bar.');
+
+  // Le locandine A3: la serata è la stessa dei social; accanto, il programma delle feste
+  const a3 = s => serata(s).replace('class="p loc', 'class="p a3 loc').replace('aria-label="Locandina', 'aria-label="Locandina A3');
+  const FESTE = [['LUN', '14', 'Le Calli', 'soul'], ['MAR', '15', 'La jam del martedì', 'palco aperto'], ['GIO', '17', 'Sestiere Trio', 'jazz, poi Riveroke'],
+    ['VEN', '18', 'Fondamenta Blues Band', 'blues'], ['SAB', '19', 'Velvet Quartet', 'swing, poi DJ set'], ['DOM', '20', 'Terà Bossa Duo', 'bossa nova'],
+    ['LUN', '21', 'Notturno Duo', 'piano e voce'], ['MAR', '22', 'La jam del martedì', 'palco aperto'], ['GIO', '24', 'La Vigilia', 'con Le Calli', 1],
+    ['VEN', '25', 'Natale', 'con Notturno Duo', 1], ['SAB', '26', 'Ottoni di Cannaregio', 'swing, poi DJ set'], ['DOM', '27', 'Laguna Acoustic', 'acustico'],
+    ['LUN', '28', 'Sestiere Trio', 'jazz'], ['MAR', '29', 'La jam del martedì', 'palco aperto'], ['GIO', '31', 'Capodanno', 'cena e musica', 1]];
+  const feste = foglio('mese a3 f-crema', 'Locandina A3: il programma delle feste, dal 14 al 31 dicembre',
+    testa() + `<div class="corpo"><div class="tit">Le feste <em>dal vivo</em></div><div class="quando">DAL 14 AL 31 DICEMBRE · DALLE 20 · CHIUSO IL MERCOLEDÌ</div><ol>` +
+    FESTE.map(([g, n, x, gen, f]) => `<li${f ? ' class="festa"' : ''}><span class="g">${g}<b>${n}</b></span><span class="x">${x}</span><span class="gen">${gen}</span></li>`).join('') +
+    `</ol></div>` + piede);
+  document.getElementById('locandine').innerHTML =
+    a3({ ...S.sab, h: '88cqw', en: 'Live music from 8 to 11 pm, then a DJ set' }) +
+    a3({ ...capodanno, en: 'New Year’s Eve dinner with live music' }) + feste;
+
+  // La parola del genere: sempre larga uguale, qualunque sia la parola
+  const m = document.createElement('span');
+  m.style.cssText = "position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;font-family:'Bodoni Moda',serif;font-weight:400;font-size:100px;letter-spacing:-.02em;font-variation-settings:'opsz' 28";
+  document.body.append(m);
+  const adatta = () => document.querySelectorAll('[data-parola]').forEach(p => {
+    m.style.fontStyle = p.classList.contains('dritta') ? 'normal' : 'italic';
+    m.textContent = p.textContent;
+    const w = m.getBoundingClientRect().width;
+    if (w) p.style.setProperty('--fs', Math.min(44, 8400 / w).toFixed(2) + 'cqw');
+  });
+  adatta();
+  if (document.fonts) document.fonts.ready.then(adatta);
+})();
+</script>
+<script src="comune.js"></script>
+</body>
+</html>
