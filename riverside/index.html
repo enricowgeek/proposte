@@ -811,6 +811,37 @@ footer{border-top:1px solid var(--filetto);padding:28px 24px 40px;font-size:13px
   });
   adatta();
   if (document.fonts) document.fonts.ready.then(adatta);
+
+  // Sul telefono, la prima volta che una fila da scorrere entra nello schermo,
+  // fa un piccolo passo verso il foglio dopo e torna: così si capisce che scorre.
+  const stretto = matchMedia('(max-width:760px)'), calmo = matchMedia('(prefers-reduced-motion: reduce)');
+  if ('IntersectionObserver' in window) {
+    const curva = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const spingi = f => {
+      if (!stretto.matches || calmo.matches || f.scrollLeft > 4 || f.scrollWidth - f.clientWidth < 40) return;
+      const passo = Math.min(f.clientWidth * .26, 110), durata = 1500;
+      let t0 = 0, fermo = false;
+      const basta = () => { fermo = true; f.style.scrollSnapType = ''; };
+      ['pointerdown', 'touchstart', 'wheel'].forEach(e => f.addEventListener(e, basta, { once: true, passive: true }));
+      f.style.scrollSnapType = 'none';
+      const giro = now => {
+        if (fermo) return;
+        if (!t0) t0 = now;
+        const k = Math.min((now - t0) / durata, 1);
+        // andata (0–45%), pausa (45–55%), ritorno (55–100%)
+        const s = k < .45 ? curva(k / .45) : k < .55 ? 1 : 1 - curva((k - .55) / .45);
+        f.scrollLeft = passo * s;
+        if (k < 1) requestAnimationFrame(giro); else basta();
+      };
+      requestAnimationFrame(giro);
+    };
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      setTimeout(() => spingi(e.target), 450);
+    }), { threshold: .6 });
+    document.querySelectorAll('.scorri').forEach(f => io.observe(f));
+  }
 })();
 </script>
 <script src="comune.js"></script>
