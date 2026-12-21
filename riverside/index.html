@@ -47,6 +47,8 @@ img{display:block;max-width:100%;height:auto}
 /* ===== Il logo: "Rive♪side Note" ===== */
 .logo{display:flex;flex-direction:column;align-items:center}
 .nome{font-family:var(--serif);font-weight:400;font-variation-settings:'opsz' 28;font-size:var(--n,64px);line-height:1;white-space:nowrap;letter-spacing:-.005em}
+/* Tutto dritto. Il corsivo resta solo nel logo («Note») */
+em,i{font-style:normal}
 .nome em{font-style:italic}
 .sr{font-size:0}
 .nome .nr{height:1em;width:auto;vertical-align:-.24em;fill:currentColor}
@@ -151,10 +153,9 @@ footer{border-top:1px solid var(--filetto);padding:28px 24px 40px;font-size:13px
 /* ===================== SECONDA PARTE: I SOCIAL ===================== */
 .capitolo{position:relative;min-height:78svh;display:grid;place-items:center;overflow:hidden;padding:90px 20px;border-top:1px solid var(--filetto);text-align:center}
 .capitolo h2{position:relative;margin:0;max-width:17ch;font-family:var(--serif);font-variation-settings:'opsz' 28;font-weight:400;font-size:clamp(36px,5.8vw,76px);line-height:1.08;text-wrap:balance}
-.capitolo h2 em{font-style:italic}
 .sezione{position:relative;border-top:1px solid var(--filetto);padding:clamp(96px,11vw,150px) clamp(16px,4vw,48px)}
 .sezione h3{margin:0 auto 22px;max-width:900px;text-align:center;font-family:var(--serif);font-variation-settings:'opsz' 28;font-weight:400;font-size:clamp(32px,4.4vw,56px);line-height:1.08;text-wrap:balance}
-.sezione h3 em{font-style:italic;white-space:nowrap}
+.sezione h3 em{white-space:nowrap}
 .spiega{max-width:600px;margin:0 auto clamp(52px,6vw,80px);text-align:center;color:var(--su-notte-2);font-size:16px;text-wrap:pretty}
 .legenda{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 36px;margin:clamp(40px,5vw,60px) auto 0;font-size:12px;letter-spacing:.14em;color:var(--su-notte-2)}
 .legenda b{font-weight:400;color:var(--su-notte)}
@@ -166,7 +167,6 @@ footer{border-top:1px solid var(--filetto);padding:28px 24px 40px;font-size:13px
 .p.f-notte{background:var(--notte) var(--cielo,none) 0 0/300px 400px repeat;color:var(--su-notte)}
 .p.f-velluto{background:var(--burgundy);color:var(--crema)}
 .p.f-crema{background:var(--crema);color:var(--su-crema)}
-.p em{font-style:italic}
 .p .nome{font-size:var(--n);--onda:14}
 .p .testa{position:absolute;top:6.5cqw;left:6.5cqw;right:6.5cqw;display:flex;justify-content:space-between;align-items:flex-start;z-index:5}
 .p.st .testa{top:21cqw}
@@ -178,8 +178,7 @@ footer{border-top:1px solid var(--filetto);padding:28px 24px 40px;font-size:13px
 .onde-d{display:block;width:12cqw;height:auto;fill:none;stroke:currentColor;stroke-width:9;stroke-linecap:round}
 
 /* La serata: sempre lo stesso foglio. Cambiano l'artista, la parola del genere e il colore */
-.loc .parola{position:absolute;left:0;right:0;top:var(--pt,29cqw);z-index:1;text-align:center;font-family:var(--serif);font-variation-settings:'opsz' 28;font-weight:400;font-style:italic;font-size:var(--fs,40cqw);line-height:.82;letter-spacing:-.02em;white-space:nowrap}
-.loc .parola.dritta{font-style:normal}
+.loc .parola{position:absolute;left:0;right:0;top:var(--pt,29cqw);z-index:1;text-align:center;font-family:var(--serif);font-variation-settings:'opsz' 28;font-weight:400;font-size:var(--fs,40cqw);line-height:.82;letter-spacing:-.02em;white-space:nowrap}
 .loc.st .parola{--pt:47cqw}
 .loc .art{position:absolute;left:50%;bottom:0;height:var(--h,100cqw);width:auto;max-width:none;transform:translateX(calc(-50% + var(--x,0cqw)));z-index:2;filter:grayscale(1) contrast(1.08)}
 .loc.st .art{height:calc(var(--h,100cqw) * 1.36)}
@@ -237,7 +236,7 @@ footer{border-top:1px solid var(--filetto);padding:28px 24px 40px;font-size:13px
 .sett .g b{font-family:var(--serif);font-variation-settings:'opsz' 28;font-weight:400;font-size:4.6cqw;letter-spacing:0;line-height:1}
 .sett .x{font-family:var(--serif);font-variation-settings:'opsz' 28;font-size:4cqw;line-height:1.1}
 .sett .x small{display:block;font-family:var(--sans);font-size:1.85cqw;letter-spacing:.2em;opacity:.7;margin-top:.6cqw;text-transform:uppercase}
-.sett li.chiuso .x{opacity:.45;font-style:italic}
+.sett li.chiuso .x{opacity:.45}
 
 /* ---------- Le serate della settimana ---------- */
 .settimana{display:grid;grid-template-columns:repeat(3,minmax(0,330px));justify-content:center;gap:clamp(20px,3vw,40px) clamp(16px,2.4vw,32px)}
@@ -322,7 +321,6 @@ footer{border-top:1px solid var(--filetto);padding:28px 24px 40px;font-size:13px
 .stampa.f-notte{background:var(--notte) var(--cielo,none) 0 0/300px 400px repeat;color:var(--su-notte);box-shadow:0 0 0 1px #26232e,0 40px 80px -36px rgba(0,0,0,.85)}
 .stampa.f-velluto{background:var(--burgundy);color:var(--crema)}
 .stampa.f-crema{background:var(--crema);color:var(--su-crema)}
-.stampa em{font-style:italic}
 .stampa .nome{font-size:var(--n);--onda:14}
 .stampa > .in{position:absolute;inset:0;display:flex;flex-direction:column}
 .a5{width:var(--pw);aspect-ratio:148/210}
@@ -348,7 +346,7 @@ footer{border-top:1px solid var(--filetto);padding:28px 24px 40px;font-size:13px
 /* pagina interna */
 .pag > .in{padding:11cqw 10cqw 8.5cqw}
 .pag h4{margin:0;font-family:var(--serif);font-variation-settings:'opsz' 28;font-weight:400;font-size:8.4cqw;line-height:1.05}
-.pag .en{font-family:var(--serif);font-variation-settings:'opsz' 28;font-style:italic;font-size:3.1cqw;line-height:1.3;opacity:.6;margin-top:1.4cqw}
+.pag .en{font-family:var(--serif);font-variation-settings:'opsz' 28;font-size:3.1cqw;line-height:1.3;opacity:.6;margin-top:1.4cqw}
 .stampa h5{margin:6cqw 0 0;font-family:var(--sans);font-weight:400;font-size:1.95cqw;letter-spacing:.32em;line-height:1.6;opacity:.7}
 .voci{list-style:none;margin:1.6cqw 0 0;padding:0}
 .pag .en + .voci{margin-top:5cqw}
@@ -373,7 +371,7 @@ footer{border-top:1px solid var(--filetto);padding:28px 24px 40px;font-size:13px
 .dl .voci b{font-size:4.1cqw}
 .dl .voci .r span{font-size:3.4cqw}
 .dl .voci i{display:inline;font-size:3cqw;margin:0 0 0 1.6cqw}
-.dl .chiusa{font-family:var(--serif);font-variation-settings:'opsz' 28;font-style:italic;font-size:3.1cqw;line-height:1.4;opacity:.7;margin-top:6cqw;text-wrap:balance}
+.dl .chiusa{font-family:var(--serif);font-variation-settings:'opsz' 28;font-size:3.1cqw;line-height:1.4;opacity:.7;margin-top:6cqw;text-wrap:balance}
 .dl .logo{margin-top:auto;--n:6.4cqw}
 
 /* la locandina A3 per la porta: la stessa dei social, un po' più alta */
@@ -382,7 +380,7 @@ footer{border-top:1px solid var(--filetto);padding:28px 24px 40px;font-size:13px
 .p.a3 .parola{--pt:31cqw}
 .p.a3 .corpo{bottom:14cqw}
 .p.a3 .sfuma{height:66cqw}
-.loc .inglese{font-family:var(--serif);font-variation-settings:'opsz' 28;font-style:italic;font-size:3.1cqw;line-height:1.3;opacity:.72;margin-top:2.6cqw}
+.loc .inglese{font-family:var(--serif);font-variation-settings:'opsz' 28;font-size:3.1cqw;line-height:1.3;opacity:.72;margin-top:2.6cqw}
 
 /* il programma delle feste, A3 in vetrina */
 .mese .corpo{position:absolute;inset:22cqw 6.5cqw 13cqw;display:flex;flex-direction:column}
@@ -395,8 +393,8 @@ footer{border-top:1px solid var(--filetto);padding:28px 24px 40px;font-size:13px
 .mese .g{display:flex;align-items:baseline;gap:1.4cqw;font-family:var(--sans);font-size:1.8cqw;letter-spacing:.18em}
 .mese .g b{font-family:var(--serif);font-variation-settings:'opsz' 28;font-weight:400;font-size:4cqw;letter-spacing:0;line-height:1}
 .mese .x{font-family:var(--serif);font-variation-settings:'opsz' 28;font-size:3.5cqw;line-height:1.15}
-.mese .gen{font-family:var(--serif);font-variation-settings:'opsz' 28;font-style:italic;font-size:2.7cqw;opacity:.62;white-space:nowrap;text-align:right}
-.mese li.festa .x{font-style:italic}
+.mese .gen{font-family:var(--serif);font-variation-settings:'opsz' 28;font-size:2.7cqw;opacity:.62;white-space:nowrap;text-align:right}
+.mese li.festa .x{font-weight:600}
 
 @media (max-width:760px){
   .carte.scorri{flex-wrap:nowrap;justify-content:flex-start;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -16px;padding:4px 7vw 30px;scrollbar-width:none;overscroll-behavior-x:contain}
@@ -639,7 +637,7 @@ footer{border-top:1px solid var(--filetto);padding:28px 24px 40px;font-size:13px
   const serata = (s, st) => foglio(`loc${st ? ' st' : ''} f-${s.col}${s.art ? '' : ' solo'}`,
     `Locandina di ${s.giorno.toLowerCase()} ${s.n} ${s.mese || 'dicembre'}: ${s.a} ${s.b}`,
     testa(dt(s.giorno, s.n, s.mese ? s.mese.toUpperCase() : 'DICEMBRE')) +
-    `<div class="parola${s.dritta ? ' dritta' : ''}" data-parola>${s.gen}</div>` +
+    `<div class="parola" data-parola>${s.gen}</div>` +
     (s.art ? `<img class="art${s.lato ? ' a-' + s.lato : ''}" src="img/art/${s.art}.webp" alt="" style="--h:${s.h};--x:${s.x || '0cqw'}" loading="lazy" decoding="async"><div class="sfuma"></div>` : '') +
     `<div class="corpo"><div class="chi">${s.a} <em>${s.b}</em></div><div class="ora">${(st && s.oraSt) || s.ora || 'DALLE 20 ALLE 23'}</div>${s.poi ? `<div class="poi">${s.poi}</div>` : ''}${s.en ? `<div class="inglese">${s.en}</div>` : ''}</div>` +
     (st ? '' : piede));
@@ -666,7 +664,7 @@ footer{border-top:1px solid var(--filetto);padding:28px 24px 40px;font-size:13px
     sab: { giorno: 'SABATO', n: '19', gen: 'swing', a: 'Velvet', b: 'Quartet', col: 'notte', art: '81', h: '80cqw', x: '7cqw', poi: 'DALLE 23 DJ SET' },
     dom: { giorno: 'DOMENICA', n: '20', gen: 'bossa', a: 'Terà', b: 'Bossa Duo', col: 'crema' },
   };
-  const capodanno = { giorno: 'GIOVEDÌ', n: '31', gen: '2027', dritta: 1, a: 'Capodanno', b: 'al Riverside', col: 'velluto', ora: 'CENA E MUSICA DAL VIVO', poi: 'FINO ALLE 2 · SU PRENOTAZIONE' };
+  const capodanno = { giorno: 'GIOVEDÌ', n: '31', gen: '2027', a: 'Capodanno', b: 'al Riverside', col: 'velluto', ora: 'CENA E MUSICA DAL VIVO', poi: 'FINO ALLE 2 · SU PRENOTAZIONE' };
   const W1 = [['LUN', '14', 'Le Calli', 'soul'], ['MAR', '15', 'La jam del martedì', 'palco aperto'], ['MER', '16', 'Chiuso', '', 1],
     ['GIO', '17', 'Sestiere Trio', 'jazz · dalle 23 Riveroke'], ['VEN', '18', 'Fondamenta Blues Band', 'blues'],
     ['SAB', '19', 'Velvet Quartet', 'swing · dalle 23 DJ set'], ['DOM', '20', 'Terà Bossa Duo', 'bossa nova']];
@@ -810,7 +808,6 @@ footer{border-top:1px solid var(--filetto);padding:28px 24px 40px;font-size:13px
   m.style.cssText = "position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;font-family:'Bodoni Moda',serif;font-weight:400;font-size:100px;letter-spacing:-.02em;font-variation-settings:'opsz' 28";
   document.body.append(m);
   const adatta = () => document.querySelectorAll('[data-parola]').forEach(p => {
-    m.style.fontStyle = p.classList.contains('dritta') ? 'normal' : 'italic';
     m.textContent = p.textContent;
     const w = m.getBoundingClientRect().width;
     if (w) p.style.setProperty('--fs', Math.min(44, 8400 / w).toFixed(2) + 'cqw');
