@@ -18,6 +18,7 @@
 :root{
   --cielo:#CAEFFF;
   --cielo-2:#B9EAFB;
+  --cielo-acceso:#86DBFA;             /* solo per le caselle in alto, col cursore sopra */
   --striscia:var(--cielo-2);           /* un solo azzurro per striscia, caselle in alto e pulsanti */
   --nero:#000;
   --bianco:#FFF;
@@ -59,7 +60,12 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .testata>.a-contatti{padding:0 calc(var(--u)*28) 0 calc(var(--u)*18)}
 .testata>.a-contatti::before{border-radius:calc(var(--u)*8) 0 0 calc(var(--u)*8)}
 .menu-tasto{padding:0 calc(var(--u)*19) 0 calc(var(--u)*53);border:0;background:none;color:inherit;font-family:var(--sans);cursor:pointer}
-@media (hover:hover){.testata>*:hover{text-decoration:underline;text-underline-offset:3px}}
+/* passandoci sopra la casella cresce dal suo bordo e si accende */
+.testata>*{transform-origin:0 50%;transition:transform .45s var(--uscita)}
+.testata>.a-contatti{transform-origin:100% 50%}
+.testata>*::before{transition:background-color .25s ease}
+@media (hover:hover){.testata>*:hover{transform:scale(1.12)}.testata>*:hover::before{background:var(--cielo-acceso)}}
+.testata>*:active{transform:scale(1.04)}
 
 /* striscia che scorre, ferma in fondo su tutte le pagine */
 .striscia{position:fixed;inset:auto 0 0;z-index:20;display:flex;align-items:center;height:var(--S);overflow:hidden;background:var(--striscia);color:var(--nero);view-transition-name:striscia}
@@ -214,8 +220,14 @@ button.bottone{border:0;font-family:var(--sans);cursor:pointer}
 .griglia+.blocco{margin-top:calc(var(--u)*95)}
 .servizio .etichetta{font-size:max(11px,calc(var(--u)*18.7))}
 
-/* menu: cinque carte con la foto in cima, una accanto all'altra (grafica del 29 dicembre: carta 384×664, dentro tutto in cqw). Il bianco si scioglie sulla pagina, che sale appena; le carte salgono insieme e si posano piano */
-.menu{--spazio:calc(var(--u)*8);--alto:max(56px,calc(var(--u)*62));--lc:min(calc((100vw - 2*var(--M) - 4*var(--spazio))/5),calc((100dvh - var(--alto) - var(--S) - 2*var(--G))*.578));position:fixed;inset:0;z-index:15;display:flex;flex-direction:column;justify-content:center;padding:var(--alto) 0 calc(var(--S) + var(--G));color:var(--nero)}
+/* menu: cinque carte con la foto in cima (grafica del 29 dicembre), alte quanto lo schermo. Quelle che non ci stanno si scorrono di lato:
+   --vede è quante carte entrano in larghezza, mai un numero tondo, così ce n'è sempre una tagliata sul bordo che invita a scorrere.
+   I testi sono in cqw e tengono le proporzioni della grafica; la foto prende l'altezza che resta */
+.menu{--spazio:calc(var(--u)*8);--alto:max(56px,calc(var(--u)*62));--basso:max(8px,calc(var(--u)*14));--orlo:8px;--vede:3.38;--lc:max(230px,calc((100vw - var(--M) - var(--vede)*var(--spazio))/var(--vede)));position:fixed;inset:0;z-index:15;display:flex;flex-direction:column;padding:calc(var(--alto) - var(--orlo)) 0 calc(var(--S) + var(--basso) - var(--orlo));color:var(--nero)}
+@media (max-aspect-ratio:13/10){.menu{--vede:2.38}}
+@media (max-aspect-ratio:9/10){.menu{--vede:1.35}}
+@media (min-aspect-ratio:184/100){.menu{--vede:4.38}}
+@media (min-aspect-ratio:238/100){.menu{--lc:max(230px,calc((100vw - 2*var(--M) - 4*var(--spazio))/5))}}
 .menu::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bianco);animation:menu-appare .75s cubic-bezier(.4,0,.6,1) both}
 .menu .carte{animation:menu-sale 1.5s cubic-bezier(.22,1,.36,1) .22s both,menu-appare .9s ease .22s both}
 /* chiudendo l'ordine è al contrario: prima escono le carte, poi il bianco lascia tornare la pagina */
@@ -228,13 +240,16 @@ body.menu-aperto .vista{transform:translate3d(0,-3vh,0)}
 @keyframes menu-svanisce{to{opacity:0}}
 @keyframes menu-sale{from{transform:translate3d(0,26vh,0)}}
 @keyframes menu-scende{to{opacity:0;transform:translate3d(0,12vh,0)}}
-.carte{list-style:none;display:grid;grid-template-columns:repeat(5,var(--lc));justify-content:center;gap:var(--spazio)}
-.carta{display:flex;flex-direction:column;aspect-ratio:384/664;overflow:hidden;container-type:inline-size;border-radius:calc(var(--lc)*.036);background:var(--cielo-2);transition:transform .6s var(--uscita)}
+.carte{flex:1;min-height:0;list-style:none;display:flex;gap:var(--spazio);padding:var(--orlo) var(--M);overflow:auto hidden;overscroll-behavior-x:contain;scrollbar-width:none}
+.carte::-webkit-scrollbar{display:none}
+.carte li{flex:none;width:var(--lc)}
+.carta{display:flex;flex-direction:column;height:100%;overflow:hidden;container-type:inline-size;border-radius:calc(var(--lc)*.036);background:var(--cielo-2);transition:transform .6s var(--uscita)}
 .carte li:nth-child(even) .carta{background:var(--cielo)}
-.carta:hover,.carta:focus-visible{transform:scale(1.012)}
-.carta-foto{flex:none;aspect-ratio:384/305;overflow:hidden;background:var(--foto)}
+.carta:hover{transform:scale(1.012)}
+.carta:focus-visible{outline-offset:3px}
+.carta-foto{flex:1;min-height:0;overflow:hidden;background:var(--foto)}
 .carta-foto img{display:block;width:100%;height:100%;object-fit:cover}
-.carta-testi{flex:1;display:flex;flex-direction:column;padding:6.8cqw 4.3cqw 5.4cqw}
+.carta-testi{flex:none;height:93.5cqw;display:flex;flex-direction:column;padding:6.8cqw 4.3cqw 5.4cqw}
 .carta-testa{display:flex;justify-content:space-between;align-items:baseline;font-stretch:102%;font-size:14.1cqw;line-height:1;text-transform:uppercase}
 .carta-testa b{font-weight:400}
 .carta-testa i{font-style:normal}
@@ -273,14 +288,13 @@ body.menu-aperto .vista{transform:translate3d(0,-3vh,0)}
   .testa{margin-top:0}
   .servizio .testa{border-radius:var(--angolo)}
 }
-/* sotto i 1100 cinque carte affiancate sarebbero illeggibili: si scorrono di lato, come le app aperte sull'iPhone */
-@media (max-width:1100px){
-  .menu{--spazio:8px;--alto:56px;--lc:min(78vw,330px,calc((100dvh - 56px - var(--S) - 24px)*.578));padding-bottom:calc(var(--S) + 8px)}
-  .carte{display:flex;justify-content:flex-start;padding-inline:calc(50vw - var(--lc)/2);overflow:auto hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
-  .carte::-webkit-scrollbar{display:none}
-  .carte li{flex:none;width:var(--lc);scroll-snap-align:center}
+/* col dito ogni carta si ferma al centro; con la rotella no, sennò il passo piccolo tornerebbe indietro */
+@media (hover:none){
+  .carte{scroll-snap-type:x mandatory}
+  .carte li{scroll-snap-align:center}
   .carta:hover{transform:none}
 }
+@media (max-width:760px) and (orientation:portrait){.menu{--spazio:8px;--alto:52px;--basso:8px;--lc:84vw}}
 @media (max-width:760px){
   :root{--u:calc(100vw/620);--m:2.2;--G:8px;--raggio:18px;--larga:calc(100vw - 16px);--S:26px}
   .testata{padding:4px 0}
@@ -358,6 +372,7 @@ body.menu-aperto .vista{transform:translate3d(0,-3vh,0)}
   .giostra{scroll-behavior:auto}
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
   .menu::before,.menu .carte,.menu-esce .menu::before,.menu-esce .menu .carte{animation:none}
+  .testata>*{transition:none}
   .vista{transition:none}
 }
 </style>
@@ -372,7 +387,7 @@ body.menu-aperto .vista{transform:translate3d(0,-3vh,0)}
 <nav class="menu" id="menu" aria-label="Menu" hidden>
   <ol class="carte">
     <li><a class="carta" href="#home">
-      <span class="carta-foto"><img data-src="foto/menu-home.jpg" alt=""></span>
+      <span class="carta-foto"><img data-src="foto/menu-home.jpg" data-grande="foto/menu-home-grande.jpg" alt=""></span>
       <span class="carta-testi">
         <span class="carta-testa"><b>Home</b><i>1</i></span>
         <span class="carta-sotto">Un sorriso inizia dalle persone</span>
@@ -381,7 +396,7 @@ body.menu-aperto .vista{transform:translate3d(0,-3vh,0)}
       </span>
     </a></li>
     <li><a class="carta" href="#team">
-      <span class="carta-foto"><img data-src="foto/menu-team.jpg" alt=""></span>
+      <span class="carta-foto"><img data-src="foto/menu-team.jpg" data-grande="foto/menu-team-grande.jpg" alt=""></span>
       <span class="carta-testi">
         <span class="carta-testa"><b>Team</b><i>2</i></span>
         <span class="carta-sotto">La nostra famiglia, al tuo fianco</span>
@@ -390,7 +405,7 @@ body.menu-aperto .vista{transform:translate3d(0,-3vh,0)}
       </span>
     </a></li>
     <li><a class="carta" href="#servizi">
-      <span class="carta-foto"><img data-src="foto/menu-mani.jpg" alt=""></span>
+      <span class="carta-foto"><img data-src="foto/menu-mani.jpg" data-grande="foto/menu-mani-grande.jpg" alt=""></span>
       <span class="carta-testi">
         <span class="carta-testa"><b>Servizi</b><i>3</i></span>
         <span class="carta-sotto">Ogni sorriso è unico</span>
@@ -399,7 +414,7 @@ body.menu-aperto .vista{transform:translate3d(0,-3vh,0)}
       </span>
     </a></li>
     <li><a class="carta" href="#contatti">
-      <span class="carta-foto"><img data-src="foto/menu-contatti.jpg" alt=""></span>
+      <span class="carta-foto"><img data-src="foto/menu-contatti.jpg" data-grande="foto/menu-contatti-grande.jpg" alt=""></span>
       <span class="carta-testi">
         <span class="carta-testa"><b>Contatti</b><i>4</i></span>
         <span class="carta-sotto">Il primo passo? Conoscerci.</span>
@@ -408,7 +423,7 @@ body.menu-aperto .vista{transform:translate3d(0,-3vh,0)}
       </span>
     </a></li>
     <li><a class="carta" href="#moduli">
-      <span class="carta-foto"><img data-src="foto/menu-moduli.jpg" alt=""></span>
+      <span class="carta-foto"><img data-src="foto/menu-moduli.jpg" data-grande="foto/menu-moduli-grande.jpg" alt=""></span>
       <span class="carta-testi">
         <span class="carta-testa"><b>Moduli</b><i>5</i></span>
         <span class="carta-sotto">Prima della visita</span>
@@ -876,7 +891,7 @@ body.menu-aperto .vista{transform:translate3d(0,-3vh,0)}
     if (!img) return;
     const pic = img.closest('picture');
     if (pic) $$('source[data-srcset]', pic).forEach(s => { s.srcset = s.dataset.srcset; s.removeAttribute('data-srcset'); });
-    if (img.dataset.src) { img.src = img.dataset.src; img.removeAttribute('data-src'); }
+    if (img.dataset.src) { img.src = (img.dataset.grande && innerWidth > 760) ? img.dataset.grande : img.dataset.src; img.removeAttribute('data-src'); }
   };
   const pronta = img => {
     accendi(img);
@@ -1104,6 +1119,8 @@ body.menu-aperto .vista{transform:translate3d(0,-3vh,0)}
   const tastoMenu = $('.menu-tasto');
   const menu = document.getElementById('menu');
   const carte = $$('.carta', menu);
+  const lista = $('.carte', menu);
+  let traguardo = null, punto = 0, girando = false, tPrima = 0;
   // lento: il menu resta visibile mentre svanisce, poi si nasconde
   let timerMenu;
   const segnaMenu = (apri, lento = false) => {
@@ -1123,10 +1140,30 @@ body.menu-aperto .vista{transform:translate3d(0,-3vh,0)}
     carte.forEach((c, i) => c.setAttribute('aria-current', i === k ? 'page' : 'false'));
     $$('img', menu).forEach(accendi);
     segnaMenu(true);
-    // sul telefono le carte scorrono di lato: si parte da quella della pagina in cui si è
-    const lista = $('.carte', menu), voce = carte[k].parentElement;
+    // le carte scorrono di lato: si parte da quella della pagina in cui si è
+    const voce = carte[k].parentElement;
+    traguardo = null;
     lista.scrollLeft = voce.offsetLeft - lista.offsetLeft - (lista.clientWidth - voce.offsetWidth) / 2;
     carte[k].focus({ preventScroll: true });
+  };
+  // la rotella (o due dita in verticale) fa scorrere le carte di lato, con una rincorsa morbida. Il gesto in orizzontale lo fa già il browser
+  const scorriMenu = e => {
+    if (e.ctrlKey) return;
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { traguardo = null; return; }
+    e.preventDefault();
+    const d = e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight : 1);
+    if (traguardo === null) traguardo = punto = lista.scrollLeft;
+    traguardo = Math.max(0, Math.min(lista.scrollWidth - lista.clientWidth, traguardo + d));
+    if (riduci) { lista.scrollLeft = traguardo; traguardo = null; return; }
+    if (!girando) { girando = true; tPrima = performance.now(); requestAnimationFrame(rincorri); }
+  };
+  const rincorri = t => {
+    if (traguardo === null || !menuAperto) { girando = false; traguardo = null; return; }
+    punto += (traguardo - punto) * (1 - Math.exp(-Math.min(50, Math.max(0, t - tPrima)) / 90));
+    tPrima = t;
+    if (Math.abs(traguardo - punto) < .5) { lista.scrollLeft = traguardo; traguardo = null; girando = false; return; }
+    lista.scrollLeft = punto;
+    requestAnimationFrame(rincorri);
   };
   const chiudiMenu = () => {
     if (!menuAperto || morfando) return;
@@ -1212,7 +1249,7 @@ body.menu-aperto .vista{transform:translate3d(0,-3vh,0)}
   function ferma() { ingoia = true; minimo = Infinity; }
   const media = n => { const c = colpi.slice(-n); return c.reduce((a, b) => a + b, 0) / c.length; };
   addEventListener('wheel', e => {
-    if (menuAperto) return;
+    if (menuAperto) return scorriMenu(e);
     const ora = performance.now();
     const d = e.deltaY;
     const nuovo = ora - ultimoGesto > 200;
