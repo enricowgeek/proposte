@@ -60,7 +60,7 @@ body.in-pagina .testata,body.menu-aperto .testata{color:var(--nero)}
 /* striscia che scorre, ferma in fondo su tutte le pagine */
 .striscia{position:fixed;inset:auto 0 0;z-index:20;display:flex;align-items:center;height:var(--S);overflow:hidden;background:var(--striscia);color:var(--nero);view-transition-name:striscia}
 .striscia.piccolo{font-size:clamp(11px,calc(var(--u)*15),20px)}
-.nastro{display:flex;width:max-content;animation:nastro 90s linear infinite}
+.nastro{display:flex;width:max-content;animation:nastro 110s linear infinite}
 .nastro span{white-space:nowrap}
 .nastro span::after{content:"•";margin:0 .9em}
 @keyframes nastro{to{transform:translate3d(-50%,0,0)}}
@@ -139,6 +139,9 @@ a.testa:hover img{transform:none}
 .prossima .fc-testi{inset:0;display:flex;align-items:center;justify-content:center;padding:11cqw 0 0}
 .prossima .fc-nome{font-size:9.95cqw}
 .legale{width:var(--larga);margin:calc(var(--u)*34) auto 0;font-size:12px;line-height:1.6;color:rgba(0,0,0,.65)}
+.legale a,.lettura a,.modulo-nota a{text-decoration:underline;text-underline-offset:3px}
+.legale a:hover,.lettura a:hover,.modulo-nota a:hover{color:var(--nero);text-decoration-thickness:2px}
+.legale a[href^="#"]{display:inline-block;margin-right:14px;padding:12px 0}
 
 /* team: le persone a tutta larghezza, quella al centro dice chi è */
 .giostra-area{margin-top:calc(var(--u)*41)}
@@ -164,6 +167,7 @@ button.bottone{border:0;font-family:var(--sans);cursor:pointer}
 .campo input,.campo textarea{display:block;width:100%;padding:calc(var(--u)*10) 0 calc(var(--u)*12);border:0;border-bottom:2px solid var(--filetto);border-radius:0;background:none;color:var(--nero);font-family:var(--sans);font-size:max(16px,calc(var(--u)*26));line-height:1.3;resize:vertical;outline:0;transition:box-shadow .2s ease}
 .campo input:focus,.campo textarea:focus{box-shadow:0 1px 0 var(--nero)}
 .campo [aria-invalid="true"]{border-bottom-color:#B42318;box-shadow:0 1px 0 #B42318}
+.modulo-nota{margin-top:calc(var(--u)*24);font-size:max(13px,calc(var(--u)*16));line-height:1.45;color:rgba(0,0,0,.65)}
 .modulo-esito{min-height:1.4em;margin-top:calc(var(--u)*16);font-size:max(13px,calc(var(--u)*18));line-height:1.4}
 .modulo-esito.errore{color:#B42318}
 .modulo .bottone{display:flex;margin:calc(var(--u)*22) auto 0}
@@ -178,6 +182,16 @@ button.bottone{border:0;font-family:var(--sans);cursor:pointer}
 .serv-testi h2{font-weight:400;font-stretch:var(--larghe);font-size:calc(var(--u)*37.6);line-height:1;text-transform:uppercase}
 .serv-testi h2:not(:first-child){margin-top:calc(var(--u)*54)}
 .serv-testi p{max-width:calc(var(--u)*880);margin:calc(var(--u)*25) auto 0;font-stretch:107%;font-size:calc(var(--u)*38);line-height:calc(var(--u)*42.3)}
+/* privacy e cookie: titolo come nei servizi, poi una colonna da leggere */
+.testo .serv-capo{margin-top:max(84px,calc(var(--u)*96))}
+.lettura{width:min(var(--larga),68ch);margin:calc(var(--u)*43) auto 0;padding-top:calc(var(--u)*48);border-top:2px solid var(--filetto);font-size:max(16px,calc(var(--u)*18));line-height:1.55}
+.lettura h2{margin-top:2.2em;font-weight:400;font-stretch:var(--larghe);font-size:max(16px,calc(var(--u)*21));line-height:1.2;text-transform:uppercase;text-wrap:balance}
+.lettura p,.lettura ul{margin-top:.8em}
+.lettura>p:first-child{margin-top:0}
+.lettura ul{padding-left:1.1em}
+.lettura li+li{margin-top:.45em}
+.lettura b{font-weight:600}
+.lettura a{overflow-wrap:anywhere}
 /* schede verticali, due per riga */
 .griglia{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--u)*37) calc(var(--u)*63);width:calc(var(--u)*1091);margin:calc(var(--u)*72) auto 0}
 .griglia .fc{width:auto;margin:0;aspect-ratio:514/700;border-radius:var(--angolo)}
@@ -302,6 +316,9 @@ body.menu-aperto .vista{transform:translate3d(0,-3vh,0)}
   .serv-testi h2{font-size:18px}
   .serv-testi h2:not(:first-child){margin-top:28px}
   .serv-testi p{max-width:none;margin-top:12px;font-size:22px;line-height:1.16}
+  .testo .serv-capo{margin-top:34px}
+  .testo .serv-righe br{display:inline}
+  .lettura{width:auto;margin:24px 16px 0;padding-top:26px}
   .griglia{width:auto;gap:8px;margin-top:28px;padding-inline:8px}
   .griglia .fc{aspect-ratio:514/700;border-radius:var(--raggio)}
   .griglia .fc-testi{padding:0 8px 7cqw}
@@ -469,6 +486,10 @@ body.menu-aperto .vista{transform:translate3d(0,-3vh,0)}
     <p><a href="tel:+39041908028">Telefono: 041 90 80 28</a><br><a href="tel:+393519295908">Cellulare: 351 92 95 908</a></p>
     <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Vicolo%20Ugo%20Bassi%2027%2C%2030030%20Olmo%20di%20Martellago" target="_blank" rel="noopener">Vicolo Ugo Bassi, 27<br>30030 Olmo di Martellago, VE</a></p>
   </address>
+  <footer class="legale">
+    <p>Bertato Dental Family S.r.l. · P.IVA 04872040276 · Direttore sanitario: Dott. Flavio Bertato</p>
+    <p><a href="#privacy">Privacy</a> <a href="#cookie">Cookie</a></p>
+  </footer>
   <a class="fc prossima" href="#servizi" aria-label="Servizi">
     <picture><source media="(max-aspect-ratio:1/1)" srcset="foto/cad-telefono.jpg"><img src="foto/cad.jpg" alt="" loading="lazy"></picture>
     <span class="velo"></span>
@@ -543,6 +564,10 @@ body.menu-aperto .vista{transform:translate3d(0,-3vh,0)}
     <p><a href="tel:+39041908028">Telefono: 041 90 80 28</a><br><a href="tel:+393519295908">Cellulare: 351 92 95 908</a></p>
     <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Vicolo%20Ugo%20Bassi%2027%2C%2030030%20Olmo%20di%20Martellago" target="_blank" rel="noopener">Vicolo Ugo Bassi, 27<br>30030 Olmo di Martellago, VE</a></p>
   </address>
+  <footer class="legale">
+    <p>Bertato Dental Family S.r.l. · P.IVA 04872040276 · Direttore sanitario: Dott. Flavio Bertato</p>
+    <p><a href="#privacy">Privacy</a> <a href="#cookie">Cookie</a></p>
+  </footer>
   <a class="fc prossima" href="#contatti" aria-label="Contatti">
     <picture><source media="(max-aspect-ratio:1/1)" srcset="foto/reception-telefono.jpg"><img src="foto/reception.jpg" alt="" loading="lazy"></picture>
     <span class="velo"></span>
@@ -610,6 +635,10 @@ body.menu-aperto .vista{transform:translate3d(0,-3vh,0)}
     <p><a href="tel:+39041908028">Telefono: 041 90 80 28</a><br><a href="tel:+393519295908">Cellulare: 351 92 95 908</a></p>
     <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Vicolo%20Ugo%20Bassi%2027%2C%2030030%20Olmo%20di%20Martellago" target="_blank" rel="noopener">Vicolo Ugo Bassi, 27<br>30030 Olmo di Martellago, VE</a></p>
   </address>
+  <footer class="legale">
+    <p>Bertato Dental Family S.r.l. · P.IVA 04872040276 · Direttore sanitario: Dott. Flavio Bertato</p>
+    <p><a href="#privacy">Privacy</a> <a href="#cookie">Cookie</a></p>
+  </footer>
   <a class="fc prossima" href="#contatti" aria-label="Contatti">
     <picture><source media="(max-aspect-ratio:1/1)" srcset="foto/reception-telefono.jpg"><img src="foto/reception.jpg" alt="" loading="lazy"></picture>
     <span class="velo"></span>
@@ -636,6 +665,7 @@ body.menu-aperto .vista{transform:translate3d(0,-3vh,0)}
       <label class="campo"><span>Nome</span><input name="nome" type="text" autocomplete="name" maxlength="60" required></label>
       <label class="campo"><span>Email o cellulare</span><input name="contatto" type="text" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="100" required></label>
       <label class="campo"><span>Messaggio</span><textarea name="messaggio" rows="3" maxlength="2000"></textarea></label>
+      <p class="modulo-nota">Non scrivere qui notizie sulla tua salute: ne parliamo in studio. Come usiamo i tuoi dati: <a href="#privacy">privacy</a>.</p>
       <p class="modulo-esito" role="status"></p>
       <button class="bottone" type="submit">Invia</button>
     </form>
@@ -653,8 +683,9 @@ body.menu-aperto .vista{transform:translate3d(0,-3vh,0)}
   <footer class="legale">
     <p>Bozza grafica: foto e testi sono provvisori.</p>
     <p>Bertato Dental Family S.r.l. · Sede legale: Vicolo Ugo Bassi 27-29, 30030 Olmo di Martellago (VE) · P.IVA, C.F. e Registro Imprese di Venezia Rovigo n. 04872040276 · REA VE-459070 · Capitale sociale 10.000 € i.v.</p>
-    <p>Direttore sanitario: Dott. — · Iscritto all’Albo degli Odontoiatri di Venezia n. —</p>
-    <p>Privacy · Cookie</p>
+    <p>Direttore sanitario: Dott. Flavio Bertato, medico chirurgo, iscritto all’Albo dei Medici Chirurghi di Venezia n. 5429 · Autorizzazione sanitaria comunale n. 44 del 17/11/2025</p>
+    <p>PEC <a href="mailto:bertatodentalfamily@pec.it">bertatodentalfamily@pec.it</a></p>
+    <p><a href="#privacy">Privacy</a> <a href="#cookie">Cookie</a></p>
   </footer>
   <a class="fc prossima" href="#home" aria-label="Home">
     <picture><source media="(max-aspect-ratio:1/1)" srcset="foto/clinico-telefono.jpg"><img src="foto/clinico.jpg" alt="" loading="lazy"></picture>
@@ -663,7 +694,100 @@ body.menu-aperto .vista{transform:translate3d(0,-3vh,0)}
   </a>
 </main>
 
-<div class="striscia piccolo" aria-label="Vi aspettiamo in Vicolo Ugo Bassi 27, 30030 Olmo di Martellago (VE)"><div class="nastro" aria-hidden="true"><span>Vi aspettiamo in Vicolo Ugo Bassi 27, 30030 Olmo di Martellago (VE)</span><span>Vi aspettiamo in Vicolo Ugo Bassi 27, 30030 Olmo di Martellago (VE)</span><span>Vi aspettiamo in Vicolo Ugo Bassi 27, 30030 Olmo di Martellago (VE)</span><span>Vi aspettiamo in Vicolo Ugo Bassi 27, 30030 Olmo di Martellago (VE)</span><span>Vi aspettiamo in Vicolo Ugo Bassi 27, 30030 Olmo di Martellago (VE)</span><span>Vi aspettiamo in Vicolo Ugo Bassi 27, 30030 Olmo di Martellago (VE)</span><span>Vi aspettiamo in Vicolo Ugo Bassi 27, 30030 Olmo di Martellago (VE)</span><span>Vi aspettiamo in Vicolo Ugo Bassi 27, 30030 Olmo di Martellago (VE)</span></div></div>
+<!-- PRIVACY E COOKIE: solo testo, stessi testi del sito attuale adattati a questo (modulo di contatto, nessuna mappa, nessun WordPress) -->
+<main class="vista interna testo" id="privacy" tabindex="-1" hidden>
+  <section class="serv-capo">
+    <h1 class="serv-nome">Privacy</h1>
+    <p class="serv-righe">Aggiornata il 29 dicembre 2026<br>Bozza: vale da quando il sito sarà su bertatodentalfamily.it</p>
+  </section>
+  <article class="lettura">
+    <p>Questa pagina spiega come trattiamo i dati personali di chi visita il sito o ci contatta, come previsto dall’articolo 13 del Regolamento europeo 2016/679 (GDPR). I pazienti ricevono in studio un’informativa a parte, dedicata alle cure.</p>
+
+    <h2>Chi tratta i dati</h2>
+    <p>Bertato Dental Family S.r.l.<br>Sede legale: Vicolo Ugo Bassi 27-29, 30030 Olmo di Martellago (VE)<br>P.IVA, codice fiscale e numero di iscrizione al Registro Imprese di Venezia Rovigo: 04872040276<br>REA VE-459070<br>Telefono <a href="tel:+39041908028">041 90 80 28</a><br>Email <a href="mailto:info@bertatodentalfamily.it">info@bertatodentalfamily.it</a><br>PEC <a href="mailto:bertatodentalfamily@pec.it">bertatodentalfamily@pec.it</a></p>
+    <p>Referente per la privacy: Andrea Bertato</p>
+
+    <h2>Quali dati raccogliamo</h2>
+    <ul>
+      <li><b>Se ci scrivi dal modulo:</b> il nome, l’email o il cellulare e il messaggio.</li>
+      <li><b>Se ci telefoni o ci mandi un’email:</b> il nome, il recapito e quello che ci dici per avere informazioni o prendere un appuntamento.</li>
+      <li><b>Se visiti il sito:</b> i dati tecnici che il server registra per funzionare, come l’indirizzo IP, la data della visita e il tipo di browser.</li>
+    </ul>
+    <p>Per chiedere un appuntamento bastano nome e recapito. Non serve mandarci referti, radiografie o notizie sulla tua salute: ne parliamo in studio.</p>
+
+    <h2>Perché li usiamo</h2>
+    <ul>
+      <li><b>Per risponderti e fissare un appuntamento</b> (articolo 6.1.b del GDPR).</li>
+      <li><b>Per finalità di cura</b>, se nel contattarci ci parli della tua salute (articolo 9.2.h del GDPR). Questi dati li tratta solo personale tenuto al segreto professionale o alla riservatezza.</li>
+      <li><b>Per la sicurezza del sito</b>, nel caso dei dati tecnici: è un nostro legittimo interesse (articolo 6.1.f del GDPR).</li>
+    </ul>
+    <p>Non usiamo questi dati per mandarti pubblicità, non facciamo profilazione e non prendiamo decisioni automatizzate.</p>
+
+    <h2>Sei obbligato a darceli?</h2>
+    <p>No. Senza un nome e un recapito, però, non possiamo risponderti o fissare un appuntamento.</p>
+
+    <h2>Chi li può vedere</h2>
+    <p>Il personale dello studio autorizzato e, per la parte tecnica, i fornitori che lavorano per nostro conto:</p>
+    <ul>
+      <li>Aruba S.p.A. (Italia), che ospita il sito e gestisce la posta elettronica, compresi i messaggi del modulo;</li>
+      <li>chi cura la manutenzione tecnica del sito, quando serve.</li>
+    </ul>
+    <p>Comunichiamo i dati alle autorità solo quando la legge lo impone. Non li vendiamo, non li diffondiamo e non li trasferiamo fuori dall’Unione Europea.</p>
+
+    <h2>Per quanto tempo li teniamo</h2>
+    <ul>
+      <li><b>Richieste che non portano a una visita:</b> al massimo 12 mesi dall’ultimo contatto.</li>
+      <li><b>Dati di chi diventa paziente:</b> per i tempi indicati nell’informativa consegnata in studio.</li>
+      <li><b>Dati tecnici del server:</b> per il tempo previsto dal fornitore che ospita il sito.</li>
+    </ul>
+
+    <h2>Cookie e collegamenti esterni</h2>
+    <p>Il sito non usa cookie, né per la pubblicità né per le statistiche. I dettagli sono nella pagina <a href="#cookie">Cookie</a>.</p>
+    <p>L’indirizzo dello studio apre Google Maps: succede solo se lo premi, e da quel momento vale l’informativa di Google.</p>
+
+    <h2>I tuoi diritti</h2>
+    <p>Puoi chiederci in ogni momento di vedere i tuoi dati, correggerli, cancellarli, limitarne l’uso, riceverli in un formato leggibile o opporti al loro trattamento (articoli 15–22 del GDPR). Scrivi a <a href="mailto:info@bertatodentalfamily.it">info@bertatodentalfamily.it</a>: rispondiamo entro un mese.</p>
+    <p>Se pensi che i tuoi dati non siano trattati in modo corretto puoi presentare un reclamo al <a href="https://www.garanteprivacy.it/" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a>.</p>
+
+    <h2>Se cambia qualcosa</h2>
+    <p>Aggiorniamo questa pagina e la data in alto.</p>
+  </article>
+  <a class="fc prossima" href="#contatti" aria-label="Contatti">
+    <picture><source media="(max-aspect-ratio:1/1)" srcset="foto/reception-telefono.jpg"><img src="foto/reception.jpg" alt="" loading="lazy"></picture>
+    <span class="velo"></span>
+    <span class="fc-testi"><span class="fc-nome">Contatti</span></span>
+  </a>
+</main>
+
+<main class="vista interna testo" id="cookie" tabindex="-1" hidden>
+  <section class="serv-capo">
+    <h1 class="serv-nome">Cookie</h1>
+    <p class="serv-righe">Aggiornata il 29 dicembre 2026<br>Bozza: vale da quando il sito sarà su bertatodentalfamily.it</p>
+  </section>
+  <article class="lettura">
+    <p>I cookie sono piccoli file che un sito può salvare sul dispositivo di chi lo visita.</p>
+
+    <h2>Cosa usa questo sito</h2>
+    <p>Quando visiti queste pagine non salviamo niente sul tuo dispositivo: né cookie per la pubblicità, né per le statistiche, né di altre aziende. Per questo non trovi un banner da accettare.</p>
+
+    <h2>Caratteri, foto e collegamenti</h2>
+    <p>I caratteri e le foto si trovano sul nostro sito. L’indirizzo dello studio apre Google Maps solo se lo premi: da quel momento valgono le regole di Google sui cookie.</p>
+
+    <h2>Come controllare i cookie</h2>
+    <p>Puoi vedere, bloccare o cancellare i cookie di qualsiasi sito dalle impostazioni del tuo browser, alla voce privacy.</p>
+
+    <h2>Chi contattare</h2>
+    <p>Per domande scrivi a <a href="mailto:info@bertatodentalfamily.it">info@bertatodentalfamily.it</a>. Come trattiamo i dati personali è spiegato nella pagina <a href="#privacy">Privacy</a>.</p>
+    <p>Se in futuro aggiungeremo statistiche o altri strumenti, aggiorneremo questa pagina e, quando serve, chiederemo prima il consenso.</p>
+  </article>
+  <a class="fc prossima" href="#contatti" aria-label="Contatti">
+    <picture><source media="(max-aspect-ratio:1/1)" srcset="foto/reception-telefono.jpg"><img src="foto/reception.jpg" alt="" loading="lazy"></picture>
+    <span class="velo"></span>
+    <span class="fc-testi"><span class="fc-nome">Contatti</span></span>
+  </a>
+</main>
+
+<div class="striscia piccolo" aria-label="Vi aspettiamo in Vicolo Ugo Bassi 27, 30030 Olmo di Martellago (VE). Bertato Dental Family S.r.l., P.IVA 04872040276"><div class="nastro" aria-hidden="true"><span>Vi aspettiamo in Vicolo Ugo Bassi 27, 30030 Olmo di Martellago (VE)</span><span>Bertato Dental Family S.r.l., P.IVA 04872040276</span><span>Vi aspettiamo in Vicolo Ugo Bassi 27, 30030 Olmo di Martellago (VE)</span><span>Bertato Dental Family S.r.l., P.IVA 04872040276</span><span>Vi aspettiamo in Vicolo Ugo Bassi 27, 30030 Olmo di Martellago (VE)</span><span>Bertato Dental Family S.r.l., P.IVA 04872040276</span><span>Vi aspettiamo in Vicolo Ugo Bassi 27, 30030 Olmo di Martellago (VE)</span><span>Bertato Dental Family S.r.l., P.IVA 04872040276</span><span>Vi aspettiamo in Vicolo Ugo Bassi 27, 30030 Olmo di Martellago (VE)</span><span>Bertato Dental Family S.r.l., P.IVA 04872040276</span><span>Vi aspettiamo in Vicolo Ugo Bassi 27, 30030 Olmo di Martellago (VE)</span><span>Bertato Dental Family S.r.l., P.IVA 04872040276</span></div></div>
 
 <div class="sagoma" aria-hidden="true"></div>
 
@@ -695,6 +819,8 @@ body.menu-aperto .vista{transform:translate3d(0,-3vh,0)}
     team: 'Team · Bertato Dental Family',
     servizi: 'Servizi · Bertato Dental Family',
     contatti: 'Contatti · Bertato Dental Family',
+    privacy: 'Privacy · Bertato Dental Family',
+    cookie: 'Cookie · Bertato Dental Family',
   };
   // i servizi: una sola pagina, riempita con questi dati. foto = quella in alto, y = quale parte si vede.
   // I testi vengono dal sito attuale di Bertato (bertatodentalfamily.it/i-nostri-servizi), appena adattati
@@ -732,12 +858,15 @@ body.menu-aperto .vista{transform:translate3d(0,-3vh,0)}
     },
   };
   const eServizio = n => Object.hasOwn(SERVIZI, n);
+  // privacy e cookie: pagine di solo testo, senza scheda in cima. Stanno sotto Contatti e non sono nel menu
+  const TESTI = ['privacy', 'cookie'];
+  const eTesto = n => TESTI.includes(n);
   const vistaDi = n => eServizio(n) ? 'servizio' : n;
-  const viste = Object.fromEntries([...ORDINE, 'servizio'].map(n => [n, document.getElementById(n)]));
+  const viste = Object.fromEntries([...ORDINE, 'servizio', ...TESTI].map(n => [n, document.getElementById(n)]));
   // un servizio sta dentro Servizi: stessa carta nel menu, e nell'ordine delle pagine viene subito dopo
-  const posto = v => ORDINE.indexOf(v === 'servizio' ? 'servizi' : v);
-  const altezza = v => v === 'servizio' ? 2.5 : ORDINE.indexOf(v);
-  const daIndirizzo = () => { const h = location.hash.slice(1); return ORDINE.includes(h) || eServizio(h) ? h : 'home'; };
+  const posto = v => ORDINE.indexOf(v === 'servizio' ? 'servizi' : eTesto(v) ? 'contatti' : v);
+  const altezza = v => v === 'servizio' ? 2.5 : eTesto(v) ? 4 + TESTI.indexOf(v) : ORDINE.indexOf(v);
+  const daIndirizzo = () => { const h = location.hash.slice(1); return ORDINE.includes(h) || eServizio(h) || eTesto(h) ? h : 'home'; };
   let vista = 'home', servizio = null, menuAperto = false, morfando = false;
   const qui = () => vista === 'servizio' ? servizio : vista;
   const riempi = id => {
@@ -934,6 +1063,7 @@ body.menu-aperto .vista{transform:translate3d(0,-3vh,0)}
 
   // andare a una pagina. Da una scheda della home: la scheda si allarga nella sua pagina.
   // Da tutto il resto (carta del menu, scheda di un servizio, scheda in fondo alla pagina, Contatti, Contattaci, tasto indietro): la pagina nuova arriva da sotto
+  let ritorno = null; // da dove si è aperta la privacy: tornando indietro si ritrova il punto (e il modulo) com'era
   const vaiA = (nome, da, segna = true) => {
     if (morfando) return;
     const meta = vistaDi(nome);
@@ -949,13 +1079,16 @@ body.menu-aperto .vista{transform:translate3d(0,-3vh,0)}
     const prima = allarga ? [[da, 'morfo']] : [];
     const dopo = allarga ? [[arrivo, 'morfo']] : [];
     const modo = allarga ? '' : dalMenu || prossima || altezza(meta) > altezza(vista) ? 'sale' : 'scende';
+    const daTesto = eTesto(vista);
+    if (eTesto(nome) && !daTesto) ritorno = { nome: qui(), y: viste[vista].scrollTop };
     if (segna) history.pushState(null, '', nome === 'home' ? location.pathname + location.search : '#' + nome);
     morfa(async () => {
       if (dalMenu) segnaMenu(false);
       if (nome === 'home' && segna) daCapo(); // col tasto indietro si torna alla scheda da cui si era partiti
       metti(nome);
+      if (!segna && daTesto && ritorno?.nome === nome) viste[meta].scrollTop = ritorno.y;
       viste[meta].focus({ preventScroll: true });
-      await pronta($('img', arrivo));
+      await pronta(arrivo && $('img', arrivo));
     }, prima, dopo, modo);
   };
 
@@ -990,7 +1123,7 @@ body.menu-aperto .vista{transform:translate3d(0,-3vh,0)}
     e.preventDefault();
     if (a.classList.contains('testa')) return richiudi();
     const nome = a.getAttribute('href').slice(1);
-    if (ORDINE.includes(nome) || eServizio(nome)) vaiA(nome, a.classList.contains('fc') ? a : null);
+    if (ORDINE.includes(nome) || eServizio(nome) || eTesto(nome)) vaiA(nome, a.classList.contains('fc') ? a : null);
   });
   addEventListener('popstate', e => {
     const nome = daIndirizzo();
@@ -1021,6 +1154,7 @@ body.menu-aperto .vista{transform:translate3d(0,-3vh,0)}
       // arrivati col gesto in una pagina che scorre: il resto dell'inerzia non la muove, un gesto nuovo sì
       if (ingoia && !morfando && rialza) ingoia = false;
       if (morfando || ingoia) { e.preventDefault(); return; }
+      if (eTesto(vista)) return; // pagine da leggere: nessun gesto le richiude
       // in cima alla pagina un gesto in su la richiude. Vale un gesto partito quando era già in cima, o uno nuovo poco dopo esserci arrivata; l'inerzia che ce l'ha portata no
       if (viste[vista].scrollTop > 0) { inCimaDa = 0; valeInCima = false; accumulo = 0; return; }
       if (!inCimaDa) { inCimaDa = ora; minimo = Math.abs(d); }
@@ -1062,7 +1196,7 @@ body.menu-aperto .vista{transform:translate3d(0,-3vh,0)}
     y0 = null;
     if (vista === 'home') { if (Math.abs(dy) > 40) passo(Math.sign(dy)); return; }
     // in cima a una pagina, tirando giù col dito, la pagina si richiude
-    if (toccoInCima && viste[vista].scrollTop <= 0 && dy < -70 && Math.abs(dx) < Math.abs(dy)) richiudi();
+    if (toccoInCima && !eTesto(vista) && viste[vista].scrollTop <= 0 && dy < -70 && Math.abs(dx) < Math.abs(dy)) richiudi();
   });
 
   addEventListener('keydown', e => {
